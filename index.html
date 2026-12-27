@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Гильдия Свободы</title>
+<meta name="claude:search" content="Сайт LRP-сервера Garry's Mod «Guild of Freedom» по миру Кибертрона. Здесь читают кодекс с поиском по пунктам, звания и уровни допуска, коды безопасности, шкалу очков нарушения и историю Кибертрона. Тёмная страница с фиолетовым свечением, жёлтым акцентом и трёхмерной эмблемой, которая разбирается на пластины.">
+<meta name="description" content="Гильдия Свободы: кодекс, звания, коды безопасности и история Кибертрона для сервера [LRP] Guild of Freedom в Garry's Mod.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Russo+One&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0710;--panel:#181020;--line:#3a2c48;--ink:#f6f1fa;--dim:#b9adc6;--acc:#f3ef3c;--mag:#8f2a72;--vio:#46308c;--code:#4be08a;--cut:18px;
+--cham:polygon(var(--cut) 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%,0 var(--cut))}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.t{font-family:"Russo One","Golos Text",sans-serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.6vw,56px)}h3{font-size:clamp(21px,2vw,26px)}
+p{margin:0;max-width:68ch;text-wrap:pretty}ul,ol{margin:0;padding:0;list-style:none}a{color:inherit}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:-3px}
+.wrap{width:min(1240px,100% - clamp(32px,8vw,96px));margin-inline:auto}
+section{padding-block:clamp(72px,9vw,136px)}
+.head{display:grid;gap:18px;margin-bottom:clamp(32px,4vw,56px)}.head p{color:var(--dim)}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 28px;border:0;cursor:pointer;text-decoration:none;font-weight:600;--cut:12px;clip-path:var(--cham);background:var(--acc);color:#15101a;transition:background .2s}
+.btn:hover{background:#fff}.btn.alt{background:#ffffff1f;color:var(--ink)}.btn.alt:hover{background:#ffffff38}
+.btn:focus-visible{outline-color:#15101a}.btn.alt:focus-visible{outline-color:var(--acc)}
+
+/* шапка */
+header{position:fixed;inset:0 0 auto;z-index:10;background:#0b0710e0;backdrop-filter:blur(14px)}
+header .wrap{display:flex;align-items:center;gap:28px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:400 19px "Russo One",sans-serif;margin-right:auto;white-space:nowrap}
+.logo svg{width:36px;height:40px;flex:none}
+nav{display:flex;gap:26px}nav a{text-decoration:none;color:var(--dim);font-size:16px;padding:10px 0}nav a:hover{color:var(--ink)}
+.state{display:flex;align-items:center;gap:9px;text-decoration:none;font:400 15px "Russo One",sans-serif;min-height:44px;white-space:nowrap}
+.state i{width:11px;height:11px;background:var(--code);transform:rotate(45deg);box-shadow:0 0 14px var(--code)}
+#burger{display:none;background:none;border:0;width:44px;height:44px;padding:11px;cursor:pointer}
+#burger svg{display:block;width:22px;height:22px}
+
+/* первый экран */
+.hero{position:relative;padding:68px 0 0;min-height:min(100svh,900px);display:grid;align-items:center;isolation:isolate;
+background:radial-gradient(60% 75% at 74% 72%,#8f2a72 0,#8f2a7200 72%),radial-gradient(52% 78% at 42% 28%,#46308c 0,#46308c00 74%),#0b0710}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);align-items:center;gap:12px}
+.hero h1{font-size:clamp(44px,7.1vw,104px);line-height:.98}
+.lead{font-size:clamp(17px,1.5vw,20px);color:#e2d8ea;margin:26px 0 0;max-width:46ch}
+.say{margin-top:26px;min-height:1.6em;font:400 18px/1.6 "Russo One",sans-serif;color:var(--acc)}
+.say b{display:inline-block;width:2px;height:1.05em;background:var(--acc);vertical-align:-.16em;margin-left:3px;animation:bl 1s steps(2) infinite}
+@keyframes bl{50%{opacity:0}}
+.cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+#mask{position:relative;display:block;width:112%;margin-left:-6%;aspect-ratio:1/1.04;background:none;border:0;padding:0;cursor:pointer}
+#mask canvas{position:absolute;inset:0;width:100%!important;height:100%!important}
+#mask svg{position:absolute;inset:14%;width:72%;height:72%}#mask.on svg{display:none}
+#mask span{position:absolute;bottom:3%;left:0;right:0;font-size:15px;color:#e2d8ea}
+
+/* ленты */
+.belts{position:relative;height:clamp(150px,17vw,220px);overflow:clip;margin-top:-34px;z-index:2}
+.belt{position:absolute;left:-4%;width:108%;top:50%;overflow:hidden;font:400 clamp(17px,1.7vw,23px)/1 "Russo One",sans-serif;padding:17px 0;white-space:nowrap}
+.belt div{display:inline-flex;animation:run 60s linear infinite}
+.belt span{padding-right:56px;position:relative}.belt span::after{content:"";position:absolute;right:23px;top:.3em;width:.42em;height:.42em;background:currentColor;transform:rotate(45deg)}
+.belt.a{background:#3a2c48;color:#cdbfd9;transform:translateY(-50%) rotate(2.4deg)}.belt.a div{animation-direction:reverse}
+.belt.b{background:var(--acc);color:#15101a;transform:translateY(-50%) rotate(-2.4deg)}
+@keyframes run{to{transform:translateX(-50%)}}
+
+/* кодекс */
+.find{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.find input{flex:0 1 420px;min-height:52px;font-size:17px;background:var(--panel);border:1px solid #6b5a7c;padding:0 18px;border-radius:0}
+.find input::placeholder{color:var(--dim)}.find output{color:var(--dim)}
+.laws{background:var(--acc);color:#15101a;clip-path:var(--cham);--cut:34px;padding:clamp(28px,4vw,52px)}
+.laws ol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:32px}
+.laws li{display:block;font-weight:500}.laws .n{display:block;color:#15101a;font-size:40px;line-height:1;margin-bottom:12px}
+.docs{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px}
+.doc{background:var(--panel);clip-path:var(--cham);--cut:26px;padding:clamp(26px,3vw,42px)}
+.doc ol{margin-top:22px;display:grid;gap:16px}
+.rule{display:grid;grid-template-columns:46px 1fr;gap:8px;scroll-margin-top:110px}
+.n{font:400 18px/1.5 "Russo One",sans-serif;color:var(--acc);text-decoration:none}.n:hover{text-decoration:underline}
+.rule:target{background:#f3ef3c26;box-shadow:0 0 0 10px #f3ef3c26}.laws .rule:target{background:#fff;box-shadow:0 0 0 10px #fff}
+.rule[hidden],.doc[hidden],.laws[hidden],.talk[hidden]{display:none}
+.talk{margin-top:20px;background:linear-gradient(100deg,#46308c,#8f2a72);clip-path:var(--cham);--cut:26px;padding:clamp(26px,3vw,42px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:32px}
+.talk p{margin-top:14px;color:#efe4f5}
+.talk dl{margin:0;display:grid;gap:12px}.talk dl div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:16px;align-items:baseline}
+.talk dt{color:#e5d6ee;text-decoration:line-through;text-decoration-color:#ffffff80}.talk dd{margin:0;font:400 clamp(18px,1.9vw,24px)/1.25 "Russo One",sans-serif}
+
+/* звания */
+.ranks{background:#130c1b}
+.tier{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:24px;align-items:center;padding:24px 0;border-top:1px solid var(--line)}
+.tier p{color:var(--dim);font-size:16px;margin-top:8px}
+.plates{display:flex;gap:10px}
+.plate{flex:1;clip-path:var(--cham);background:#2a1d37;padding:20px 24px;display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
+.plate b{font:400 clamp(30px,3.6vw,48px)/1 "Russo One",sans-serif}
+.tier:nth-child(1) .plate{background:var(--acc);color:#15101a}.tier:nth-child(2) .plate{background:var(--mag)}.tier:nth-child(3) .plate{background:var(--vio)}
+.tier:nth-child(2) .plates{width:88%}.tier:nth-child(3) .plates{width:76%}.tier:nth-child(4) .plates{width:64%}
+
+/* коды */
+.codes{position:relative;isolation:isolate;overflow:clip}
+.codes::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(62% 90% at 82% 55%,var(--code),transparent 75%);opacity:.34}
+.console{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:20px}
+.keys{display:grid;gap:10px}
+.keys button{display:flex;align-items:center;gap:20px;text-align:left;min-height:84px;padding:0 26px;border:0;background:#ffffff14;clip-path:var(--cham);cursor:pointer;font:400 clamp(26px,3vw,40px)/1 "Russo One",sans-serif;transition:background .2s}
+.keys button:hover{background:#ffffff26}.keys i{width:18px;height:18px;transform:rotate(45deg);background:var(--c);outline:1px solid #ffffff70;flex:none}
+.keys [aria-selected=true]{background:var(--c);color:#100a16}.keys [aria-selected=true] i{background:#100a16}
+.keys [data-k=BLACK][aria-selected=true]{background:#000;color:#fff}.keys [data-k=BLACK][aria-selected=true] i{background:#fff}
+.stage{background:#0b0710d9;clip-path:var(--cham);--cut:30px;padding:clamp(26px,3.4vw,48px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,190px);gap:28px;align-items:center;min-height:372px}
+.stage p{margin-top:16px;font-size:18px}.stage svg{width:100%;height:auto}
+
+/* наказания */
+.meter{background:var(--panel);clip-path:var(--cham);--cut:30px;padding:clamp(26px,4vw,56px)}
+.now{display:flex;align-items:center;gap:clamp(20px,4vw,48px);min-height:130px}
+.now strong{font:400 clamp(72px,11vw,150px)/.9 "Russo One",sans-serif;color:var(--acc);min-width:1.35em;font-variant-numeric:tabular-nums}
+.now p{color:var(--dim);margin-top:10px}
+input[type=range]{appearance:none;width:100%;height:44px;background:none;margin:22px 0 0;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:14px;background:linear-gradient(90deg,#46308c,#8f2a72 55%,#f3ef3c)}
+input[type=range]::-moz-range-track{height:14px;background:linear-gradient(90deg,#46308c,#8f2a72 55%,#f3ef3c)}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:26px;height:38px;margin-top:-12px;background:#fff;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+input[type=range]::-moz-range-thumb{width:26px;height:38px;border:0;border-radius:0;background:#fff;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.classes{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px;margin-top:22px}
+.classes li{color:var(--dim);font-size:15px;line-height:1.35;border-top:3px solid var(--line);padding-top:12px}
+.classes b{display:block;font:400 22px "Russo One",sans-serif;margin-bottom:4px;color:var(--ink)}.classes .hit{border-color:var(--acc);color:var(--ink)}.classes .hit b{color:var(--acc)}
+.terms{display:grid;grid-template-columns:1fr 1.7fr 1fr;gap:36px;margin-top:44px}.terms h3{font-size:34px;margin-bottom:10px}.terms p{color:var(--dim)}
+
+/* история */
+.hist{background:linear-gradient(#1b1030,#0b0710 26%)}
+.chaps{display:flex;gap:10px;overflow-x:auto;padding-bottom:12px}.chaps a{flex:none;text-decoration:none;background:#ffffff14;padding:10px 18px;min-height:44px;font-weight:500}.chaps a:hover{background:#ffffff2b}
+.ch{padding-top:clamp(56px,7vw,96px)}.ch>h3{font-size:clamp(27px,3.2vw,42px);margin-bottom:14px}.ch>p{color:var(--dim)}
+.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;margin-top:32px}.tri h4,.duo h4{font:400 22px/1.2 "Russo One",sans-serif;margin:0 0 12px;color:var(--acc)}.tri p+p{margin-top:12px}
+.tri p,.duo p{color:#ddd2e6}
+.primes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:32px}
+.primes li{background:var(--panel);clip-path:var(--cham);padding:24px;font-size:16px;line-height:1.5;color:var(--dim)}
+.primes b{display:block;font:400 22px/1.15 "Russo One",sans-serif;color:var(--ink);margin-bottom:10px}
+.primes li:last-child{grid-column:span 4;background:linear-gradient(100deg,#8f2a72,#46308c);color:#f3e8f8;padding:clamp(26px,3vw,42px)}.primes li:last-child b{font-size:clamp(30px,4vw,52px)}
+.rul{margin-top:32px}.rul li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:8px 40px;padding:28px 0;border-top:1px solid var(--line)}
+.rul b{font:400 clamp(23px,2.5vw,32px)/1.1 "Russo One",sans-serif;display:block}.rul small{font-size:16px;color:var(--acc);display:block;margin-top:8px}.rul p{color:#ddd2e6}.rul p+p{margin-top:12px}
+.loop{display:flex;flex-wrap:wrap;gap:6px;margin-top:20px}.loop li{flex:1 1 150px;background:var(--acc);color:#15101a;font:400 17px/1.1 "Russo One",sans-serif;padding:18px 14px 18px 30px;clip-path:polygon(0 0,calc(100% - 16px) 0,100% 50%,calc(100% - 16px) 100%,0 100%,16px 50%)}
+.duo{display:grid;grid-template-columns:1.4fr 1fr;gap:48px;margin-top:32px}.duo dl{margin:0}.duo dt{font-weight:600;margin-top:18px}.duo dt:first-child{margin-top:0}.duo dd{margin:4px 0 0;color:#ddd2e6}
+.sect{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:32px}
+.sect li{grid-column:span 2;background:var(--panel);clip-path:var(--cham);padding:26px}.sect li:first-child{grid-column:span 6;background:var(--acc);color:#15101a}
+.sect small{font-size:15px;color:var(--dim);display:block}.sect li:first-child small{color:#15101a}.sect b{font:400 24px/1.15 "Russo One",sans-serif;display:block;margin-bottom:12px}.sect li:first-child b{font-size:clamp(27px,3.6vw,46px)}
+
+footer{background:#130c1b;padding:56px 0}footer .wrap{display:grid;grid-template-columns:auto 1fr auto;gap:32px;align-items:center}footer svg{width:74px;height:82px}#fb{display:flex;flex-wrap:wrap;gap:12px}footer p{color:var(--dim);font-size:16px}
+
+@media(max-width:1020px){#burger{display:block}nav{display:none;position:absolute;top:68px;left:0;right:0;background:#130c1b;flex-direction:column;gap:0;padding:8px clamp(16px,4vw,48px) 20px}nav.open{display:flex}nav a{font-size:19px;padding:13px 0}
+.laws ol{grid-template-columns:1fr 1fr}.primes{grid-template-columns:1fr 1fr}.primes li:last-child{grid-column:span 2}.classes{grid-template-columns:repeat(3,minmax(0,1fr))}.console{grid-template-columns:1fr}.keys{grid-template-columns:1fr 1fr}.keys button{min-height:68px}}
+@media(max-width:760px){.docs,.talk,.tri,.duo,.terms,.rul li{grid-template-columns:1fr}.tri,.terms{gap:28px}
+.hero .wrap{grid-template-columns:1fr}.hero{padding-top:96px}#mask{width:100%;max-width:440px;margin:0 auto}
+.tier{grid-template-columns:1fr;gap:16px}.tier .plates{width:100%!important}.plate{padding:16px;gap:4px;flex-direction:column}.plate span{font-size:15px;line-height:1.25}
+.sect li{grid-column:span 6}footer .wrap{grid-template-columns:1fr}}
+@media(max-width:520px){.laws ol,.primes{grid-template-columns:1fr}.primes li:last-child{grid-column:auto}.classes{grid-template-columns:1fr 1fr}.stage{grid-template-columns:1fr}.stage svg{max-width:130px}.keys button{padding:0 18px;gap:12px}.now{flex-direction:column;align-items:flex-start;gap:14px;min-height:240px}header .wrap{gap:12px}.kw{display:none}.keys button{font-size:23px}.state{font-size:14px}.logo{font-size:17px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="em" viewBox="0 0 320 350"></symbol></svg>
+
+<header><div class="wrap">
+<a class="logo" href="#top"><svg aria-hidden="true"><use href="#em"/></svg>Гильдия Свободы</a>
+<nav id="nav"><a href="#codex">Кодекс</a><a href="#ranks">Звания</a><a href="#codes">Коды</a><a href="#penalty">Наказания</a><a href="#history">История</a></nav>
+<a class="state" href="#codes"><i></i><span><span class="kw">Код </span><span id="st">GREEN</span></span></a>
+<button id="burger" aria-label="Меню" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 22 22" stroke="currentColor" stroke-width="2"><path d="M1 5h20M1 11h20M1 17h20"/></svg></button>
+</div></header>
+
+<main id="top">
+<div class="hero"><div class="wrap">
+<div><h1>Гильдия Свободы</h1>
+<p class="lead">LRP-сервер Garry’s Mod в мире Кибертрона. Вы — кибертронец в экипаже капитана Нилликса, и на корабле действует кодекс.</p>
+<div class="say" aria-hidden="true"><span id="say">Разрешите обратиться.</span><b></b></div>
+<div class="cta" id="cta"><a class="btn" href="#codex">Читать кодекс</a><a class="btn alt" href="#history">История Кибертрона</a></div></div>
+<button id="mask" aria-label="Эмблема Гильдии: разобрать или собрать"><svg aria-hidden="true"><use href="#em"/></svg><span id="hint" hidden>Нажмите, чтобы разобрать</span></button>
+</div></div>
+<div class="belts" aria-hidden="true"><div class="belt a"><div></div></div><div class="belt b"><div></div></div></div>
+
+<section id="codex"><div class="wrap">
+<div class="head"><h2>Кодекс Гильдии</h2><p>Документ лично воссоздал Нилликс, чтобы установить порядок на корабле. Каждый присутствующий выполняет эти обязательства перед капитаном и остальным экипажем. На любой пункт можно дать ссылку: нажмите на его номер.</p>
+<div class="find"><input id="q" type="search" placeholder="Найти пункт: пост, приказ, 7.3" aria-label="Поиск по кодексу"><output id="cnt" for="q"></output></div></div>
+<div id="rules"></div>
+<div class="talk" id="talk"><div><h3>Этикет общения</h3><p>Предпочтительные ответы на борту.</p></div><dl id="dl"></dl></div>
+</div></section>
+
+<section class="ranks" id="ranks"><div class="wrap"><div class="head"><h2>Звания и допуск</h2><p>Девять ступеней от рекрута до главы Гильдии. Уровень допуска растёт вместе со званием.</p></div><div id="tiers"></div></div></section>
+
+<section class="codes" id="codes"><div class="wrap"><div class="head"><h2>Коды безопасности</h2><p>Код определяет, как носить оружие и что делать экипажу. Переключите его, и сайт перейдёт в тот же режим.</p></div>
+<div class="console"><div class="keys" role="tablist" aria-label="Код безопасности" id="keys"></div>
+<div class="stage" role="tabpanel" id="stage" tabindex="0"><div><h3 id="ct"></h3><p id="cp"></p></div><svg viewBox="0 0 320 350" aria-hidden="true"><use href="#em"/></svg></div></div></div></section>
+
+<section id="penalty"><div class="wrap"><div class="head"><h2>Свод наказаний</h2><p>За нарушения кодекса начисляют очки. Сдвиньте шкалу, чтобы узнать, к какому классу относится нарушитель.</p></div>
+<div class="meter"><div class="now"><strong id="pv">12</strong><div aria-live="polite"><h3 id="pn"></h3><p id="pd"></p></div></div>
+<input type="range" id="pr" min="0" max="55" value="12" aria-label="Очки нарушения"><ul class="classes" id="cls"></ul></div>
+<div class="terms"><div><h3>ОН</h3><p>Очки нарушения. Система, по которой классифицируют нарушителей и ведут с ними дальнейшую работу.</p></div>
+<div><h3>РОН</h3><p>Распорядитель очков нарушения. Бот, которого назначили GL, RH и LH. Он вправе выдавать очки за нарушения кодекса и обязан работать чётко и решительно, не обманывая глав, экипаж и рабочих. Исключение: прямой приказ GL, RH и LH.</p></div>
+<div><h3>НП</h3><p>Нарушитель порядка. Бот, который получил этот статус и обязан отработать свои очки.</p></div></div>
+</div></section>
+
+<section class="hist" id="history"><div class="wrap"><div class="head"><h2>Историческая сводка</h2><p>Всё, что известно о Кибертроне: от спорного рождения планеты до семи секторов.</p></div>
+<div class="chaps"><a href="#origin">Рождение планеты</a><a href="#primes">Тринадцать Праймов</a><a href="#genocide">Эра Геноцида</a><a href="#rulers">Правители</a><a href="#solar">Эпоха Солара</a><a href="#sectors">Семь секторов</a></div>
+
+<div class="ch" id="origin"><h3>Рождение планеты</h3><p>Единой версии создания Кибертрона нет. Великие умы разных эпох выдвигали теории, которые актуальны до сих пор.</p>
+<div class="tri"><div><h4>Праймус</h4><p>Первые теории перекликаются с религиозными догматами о великом создателе, аксиоме-создателе Праймусе. Вера разошлась по всему Кибертрону и за его границы. В её основе идея, что Кибертрон не просто сложный механизм, а машина, воспроизводящая кибертронских существ.</p><p>Подтверждение: первичные племена, в которые входили 13 Первых Праймов, самые ранние и лучше всего зафиксированные личности Кибертрона.</p></div>
+<div><h4>Андер Бейс</h4><p>Современники считают, что Кибертрон был чьей-то машиной, заводом, который со временем перерос в планету. Саму машину называют «Андер Бейс».</p><p>Подтверждение: древнейшие неизвестные сооружения на самых нижних уровнях, куда до современных лет никто не мог добраться. Похожие строения находили в колониях кибертронцев и на других планетах.</p></div>
+<div><h4>Машиназиум</h4><p>Другие считают, что Кибертрон мог быть механическим вирусом, «космической ржавчиной» под названием «машиназиум». Вирус аннексировал какую-то планету, после чего и появился Кибертрон.</p><p>Главный аргумент: схожесть ранее изученных биологических существ с видами на Кибертроне.</p></div></div></div>
+
+<div class="ch" id="primes"><h3>Тринадцать Первых Праймов</h3><p>Точный состав и порядок Тринадцати учёные лишь предполагают. Это основная версия, которой придерживаются по сей цикл. После Первых осталось крайне мало артефактов: многие древние технологии утеряны или забыты, и часть из них, возможно, ждёт за пределами Кибертрона.</p><ul class="primes" id="pl"></ul></div>
+
+<div class="ch" id="genocide"><h3>Эра Геноцида</h3><p>Одна из самых малоизученных областей истории. Истинные мотивы 13-го Прайма неизвестны: их не раскрывают даже мемуары Новы Прайма, его заместителя.</p>
+<div class="tri"><div><h4>Убийство Праймов</h4><p>После убийства одиннадцати Праймов Мегатронус приказал последнему из них начать Геноцид или пригрозил расправой.</p><p>Теория считается крайне недостоверной. По записям понятно лишь то, что 13-й был искренне зол на всё и вся и считал непохожих на него кибертронцев уродливыми и недостойными существования. При этом его гвардия, куда входил и Нова Прайм, примерно на 90% состояла из его отпрысков.</p></div>
+<div><h4>Матрица Лидерства</h4><p>По некоторым наблюдениям, с течением ворн каждый носитель Матрицы становился склонен решать конфликты насилием.</p><p>Возможно, всё началось с первого носителя, 13-го Прайма: Матрица повлияла на его восприятие окружающих и постепенно привела к Эре Геноцида.</p></div>
+<div><h4>Религиозная версия</h4><p>Среди религиозных фанатиков 13-й до сих пор считается чудовищем, погубившим практически весь древний Кибертрон.</p><p>По их убеждениям, именно он стал причиной одного из самых кровопролитных и энергоёмких конфликтов за всю историю планеты.</p></div></div>
+<div class="duo"><div><h4>После Эры Геноцида</h4><p>Народ был в смятении после свержения прежнего Прайма. Нова Прайм вёл всех за собой безупречным ораторским искусством и заставлял служить себе даже отъявленных преступников. Самый яркий пример — Гальватрон, яростный воин, которого и свои считали зверем и который, как утверждалось, убил одного из титанов. Так началась Кибертронская Империя.</p></div>
+<div><h4>Инквизиторий</h4><p>Было уничтожено практически 90% всех, кто отличался. Охоту на оставшихся вёл Инквизиторий, работавший вплоть до правления Солара Прайма. Записи рисуют Нову ярым радикалом, но народ считал его благородство абсолютным.</p></div></div></div>
+
+<div class="ch" id="rulers"><h3>Правители</h3><p>Первое задокументированное государство основано в 1452 ворн от Древнего Летоисчисления, после свержения Тринадцатого Прайма и окончания Эры Геноцида.</p><ul class="rul" id="rl"></ul>
+<p>Цикл отражает классическую динамику смены форм правления: от централизации через кризис к попытке нового устройства.</p>
+<ol class="loop"><li>Монархия</li><li>Реформы</li><li>Милитаризм</li><li>Экспансия</li><li>Революция</li><li>Гражданская война</li></ol></div>
+
+<div class="ch" id="solar"><h3>Эпоха Солара Прайма</h3>
+<div class="duo"><div><h4>Важные личности</h4><dl><dt>Солар Прайм</dt><dd>Ввёл двухпалатный парламент и сенат.</dd><dt>Росум</dt><dd>Учёный-медик. Занимался модифицированием кибертронцев и воссозданием искусственного корпуса. Информация засекречена. Репрессирован при Соларе Прайме.</dd><dt>Дай Атлас</dt><dd>Искусный фехтовальщик и политик, спокойный и рассудительный бот. При нём построен Единый сенаторский архив (Е.С.А.).</dd><dt>Дезарус</dt><dd>Открытый популист. Выступал против власти Солара и считал его слабым правителем.</dd></dl></div>
+<div><h4>Политические силы</h4><dl><dt>Суверенные союзы рабочих и креолов (ССРиК)</dt><dd>Освещали проблемы рабочих на шахтах и угнетение креолов.</dd><dt>Империалистическое движение кибертронцев (ИДК)</dt><dd>Выступало за возрождение традиций и абсолютной власти Прайма.</dd></dl></div></div></div>
+
+<div class="ch" id="sectors"><h3>Семь секторов</h3><p>После революции Сентинела Прайма колонии получили автономные права и распределились на сектора-государства. В центре всего стоит Новая Кибертронская Федерация.</p><ul class="sect" id="sl"></ul></div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><svg aria-hidden="true"><use href="#em"/></svg><p>Сайт и все данные на нём сделаны исключительно для сервера «[LRP] Guild of Freedom» и не могут быть использованы на других серверах.</p><div id="fb"><a class="btn alt" href="#top">Наверх</a></div></div></footer>
+
+<script>
+/* ── НАСТРОЙКИ СЕРВЕРА ─────────────────────────────────────────
+   Впишите данные в кавычки, и кнопки появятся на первом экране.
+   Пустые поля на сайте не показываются. */
+const SERVER = {
+  ip: '',        // например '12.34.56.78:27015'
+  discord: 'https://discord.gg/BQv64XcAeX',   // ссылка-приглашение
+  workshop: ''   // ссылка на коллекцию Steam Workshop
+};
+</script>
+<script>
+{
+const $=i=>document.getElementById(i), calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* Эмблема: одни и те же контуры для SVG и для 3D */
+const flip=p=>p.map(([x,y])=>[320-x,y]).reverse(), sym=h=>[...h,...flip(h).filter(([x])=>x!==160)];
+const E={
+ rim:sym([[160,10],[142,14],[132,30],[118,41],[80,30],[58,32],[45,46],[33,98],[22,130],[6,150],[11,205],[28,244],[84,275],[96,303],[160,345]]),
+ back:sym([[160,24],[147,34],[142,50],[118,59],[74,45],[60,54],[46,114],[25,150],[30,206],[40,223],[96,257],[107,290],[160,323]]),
+ ear:[[72,62],[101,79],[50,143]],
+ brow:[[105,81],[142,67],[120,122],[143,152],[139,163],[47,150]],
+ cheek:[[36,157],[94,214],[102,250],[45,218]],
+ jaw:[[96,206],[157,190],[157,311],[122,288],[113,264]],
+ eye:[[58,159],[137,169],[147,185],[98,199]],
+ gem:[[160,38],[198,122],[160,168],[122,122]],
+ chip:[[148,158],[160,172],[172,158],[179,168],[167,183],[153,183],[141,168]],
+ tri:[[131,121],[189,121],[160,137]],
+ vents:[[102,231,138,224],[110,256,142,248],[117,280,143,273]]
+};
+const pg=(p,f)=>`<polygon points="${p.join(' ')}" fill="${f}"/>`, two=(k,f)=>pg(E[k],f)+pg(flip(E[k]),f);
+$('em').innerHTML=pg(E.rim,'#75697f')+pg(E.back,'#1d1526')+two('eye','var(--code)')+['ear','brow','cheek','jaw'].map(k=>two(k,'#fff')).join('')+pg(E.chip,'#fff')+pg(E.gem,'#1d1526')+pg([[160,46],[193,122],[160,161],[127,122]],'#fff')+pg(E.tri,'#1d1526')+
+ E.vents.map(([a,b,c,d])=>`<path d="M${a} ${b}L${c} ${d}M${320-a} ${b}L${320-c} ${d}" stroke="#1d1526" stroke-width="4"/>`).join('');
+
+/* Кнопки сервера */
+const add=(txt,href)=>{const a=document.createElement('a');a.className='btn';a.textContent=txt;a.href=href;return a};
+const cta=$('cta');
+if(SERVER.workshop)cta.prepend(add('Коллекция Workshop',SERVER.workshop));
+if(SERVER.discord)cta.prepend(add('Вступить в Discord',SERVER.discord));
+if(SERVER.ip){const b=document.createElement('button');b.className='btn alt';b.textContent=SERVER.ip;b.title='Скопировать IP';
+ b.onclick=()=>navigator.clipboard.writeText(SERVER.ip).then(()=>{b.textContent='IP скопирован';setTimeout(()=>b.textContent=SERVER.ip,1600)}).catch(()=>{});
+ cta.prepend(add('Играть','steam://connect/'+SERVER.ip),b)}
+[...cta.children].forEach((e,i)=>e.classList.toggle('alt',i>0)); /* жёлтая только первая */
+if(SERVER.discord)$('fb').prepend(add('Discord',SERVER.discord));
+
+/* Кодекс */
+const docs=[
+['Золотые законы',1,['Каждый член экипажа представляет идеологию Гильдии Свободы.','Не причиняйте боль и увечья тем, кто не причинил их вам.','Поступайте как здравомыслящие кибертронцы и индивиды.','Уважайте тех, кто находится подле вас, и не зазнавайтесь понапрасну.']],
+['Субординация',2,['Каждый гильдиец несёт ответственность за свои действия, преднамеренные и непреднамеренные, которые наносят вред экипажу или судну.','Каждый гильдиец имеет право носить личное боевое обмундирование и несёт за него ответственность.','Каждый гильдиец должен докладывать о попытках предательства или покушения на жизнь любого члена экипажа.','Каждый гильдиец вправе оспорить приказ или усомниться в нём, если на то есть весомая причина.','Каждый член экипажа обязан слушать бота, компетентного в своей должности.']],
+['Постовая и патрульная служба',5,['Гильдиец не имеет права покидать пост или патруль без прямого указания начальника поста или патруля либо старшего по должности.','При снятии с поста или патруля начальника уведомляют о том, что подчинённый покидает назначенную территорию или маршрут, и о причине.','Начальником поста или патруля назначается старший по должности.','Каждый гильдиец несёт ответственность за свой пост или патруль.','Начальник каждые 5 циклов (минут) докладывает о состоянии и составе поста или патруля. О любых нарушениях докладывает немедленно.','На пост или патруль назначают не менее двух гильдийцев.']],
+['Техника безопасности на шаттле',7,['На корабле запрещено вскарабкиваться на неустойчивые преграды.','Запрещено находиться вблизи обрывов и крутых склонов без ограждения.','Запрещено наносить кораблю любой урон или вред без должного приказа всех трёх глав экипажа.','Запрещено наносить увечья союзникам, вести пальбу или мешать им. Исключения: устранение предателей, приказ старшего по должности.','О любой неисправности в системе или вооружении нужно доложить либо исправить её, если это возможно.']],
+['Этикет',3,['К вышестоящему гильдийцу предпочтительно обращаться на «вы».','Ответственность за выполнение задачи берёт на себя тот, кто её назначил.','Отчёт о выполненной задаче отправляют ответственному, который её выдал.']]];
+const rule=(s,t,i)=>`<li class="rule" id="p${s}-${i+1}"><a class="n" href="#p${s}-${i+1}">${s}.${i+1}</a><span>${t}</span></li>`;
+const block=([h,s,r],c)=>`<div class="${c}"><h3>${h}</h3><ol>${r.map((t,i)=>rule(s,t,i)).join('')}</ol></div>`;
+$('rules').innerHTML=block(docs[0],'laws')+`<div class="docs">${docs.slice(1).map(d=>block(d,'doc')).join('')}</div>`;
+$('dl').innerHTML=[['Да','Так точно / Есть'],['Нет','Никак нет'],['Можно','Разрешите'],['Извините','Виноват, исправлюсь'],['Можно обратиться','Разрешите обратиться + должность и имя бота']].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+const norm=s=>s.toLowerCase().replace(/ё/g,'е');
+$('q').oninput=()=>{const q=norm($('q').value.trim());let n=0;
+ document.querySelectorAll('.laws,.doc').forEach(d=>{const all=norm(d.querySelector('h3').textContent).includes(q);let k=0;
+  d.querySelectorAll('.rule').forEach(r=>{const ok=all||norm(r.textContent).includes(q);r.hidden=!ok;k+=ok});d.hidden=!k;n+=k});
+ $('talk').hidden=!!q&&!norm($('talk').textContent).includes(q);
+ $('cnt').textContent=!q?'':n?`Найдено пунктов: ${n}`:$('talk').hidden?'Ничего не нашлось. Попробуйте другое слово.':'Есть в этикете общения'};
+
+/* Звания */
+$('tiers').innerHTML=[
+['Высшее командование','Втроём назначают распорядителей очков',[['GL','Глава Гильдии'],['RH','Правая рука'],['LH','Левая рука']]],
+['Командирский состав','Допуск 3-го уровня',[['R5','Капитан'],['R4','Лейтенант']]],
+['Сержантский состав','Допуск 2-го уровня',[['R3','Сержант'],['R2','Капрал']]],
+['Рядовой состав','Допуск 1-го уровня',[['R1','Рядовой'],['R0','Рекрут']]]
+].map(([h,p,r])=>`<div class="tier"><div><h3>${h}</h3><p>${p}</p></div><div class="plates">${r.map(([a,b])=>`<div class="plate"><b>${a}</b><span>${b}</span></div>`).join('')}</div></div>`).join('');
+
+/* Коды */
+const C={GREEN:['#4be08a','Штатный режим','Обычная работа штаба или базы. Оружие стоит на предохранителе или убрано.'],
+YELLOW:['#ffd02e','Полная боевая готовность','На базе или корабле может находиться противник, либо замечены серьёзные отклонения от режима работы. Оружие в боевом положении или на предохранителе. Каждый гильдиец обязан занять пост или начать патруль, выйдя на соответствующую радиоволну.'],
+RED:['#ff4a4a','Военное положение','Корабль атакован. Оружие в боевом режиме. Каждый гильдиец должен бросить все силы на подавление нарушения.'],
+BLACK:['#d9d4e0','Эвакуация','Экипаж покидает корабль и направляется в назначенную точку.']};
+let onCode=()=>{};
+$('keys').innerHTML=Object.keys(C).map(k=>`<button role="tab" id="k${k}" data-k="${k}" aria-controls="stage" style="--c:${k==='BLACK'?'#000':C[k][0]}"><i></i>${k}</button>`).join('');
+const keys=[...$('keys').children];
+const setCode=k=>{const[c,t,p]=C[k];document.documentElement.style.setProperty('--code',c);$('st').textContent=k;$('ct').textContent=t;$('cp').textContent=p;$('stage').setAttribute('aria-labelledby','k'+k);
+ keys.forEach(b=>{const s=b.dataset.k===k;b.setAttribute('aria-selected',s);b.tabIndex=s?0:-1});onCode(c)};
+keys.forEach((b,i)=>{b.onclick=()=>setCode(b.dataset.k);b.onkeydown=e=>{const d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();const n=keys[(i+d+4)%4];n.focus();n.click()}}});
+setCode('GREEN');
+
+/* Наказания */
+const P=[[1,5,'Незначительный нарушитель'],[6,10,'Нарушитель'],[11,30,'Систематический нарушитель'],[29,45,'Проблемный нарушитель'],[46,50,'Особо проблемный нарушитель'],[51,99,'Стазис']];
+$('cls').innerHTML=P.map(([a,b,t])=>`<li><b>${a>50?'50+':a+'–'+b}</b>${t}</li>`).join('');
+const pen=()=>{const v=+$('pr').value,hit=P.filter(([a,b])=>v>=a&&v<=b);$('pv').textContent=v>50?'50+':v;
+ $('pn').textContent=v?hit.map(h=>h[2]).join(' / '):'Нарушений нет';
+ $('pd').textContent=v>50?'Нарушителя переводят в стазис, а командный состав решает, какое наказание он понесёт.':v?`${v} из 50 очков нарушения. Нарушитель обязан их отработать.`:'Так и держать.';
+ [...$('cls').children].forEach((l,i)=>l.classList.toggle('hit',hit.includes(P[i])))};
+$('pr').oninput=pen;pen();
+
+/* История */
+$('pl').innerHTML=[
+['Прима','По древним записям, духовный лидер. Обладал орудием Star Syber, которое дошло до наших дней.'],
+['Вектор','По преданиям, повелитель времени. Оставил орудие, которому предания не дали названия.'],
+['Альфа','Летописец, поэтому фактов о нём задокументировано больше всего. Оставил Завет Праймов, расшифрованный всего на 5%.'],
+['Солус','Великий кузнец, выковала оружие Праймов. В музее хранятся её молот и части мастерской.'],
+['Микронус','Первый задокументированный миникон. Делился своими силами с другими.'],
+['Алхимист','Судя по раскопкам, открыл множество элементов и материалов. Один из умнейших ботов своего времени.'],
+['Нексус','Первый задокументированный гештальт. Из каких ботов он был собран, неизвестно.'],
+['Оникс','Первый задокументированный бот дикого вида, подобный существам органических миров. По рисункам похож на драгоноидов с Эокариса.'],
+['Амальгамус','По древним записям, именно он подарил всем возможность трансформироваться. Шифтеры — его прямые потомки.'],
+['Квинтус','Первый известный Прайм, покинувший Кибертрон. Нужных технологий тогда не было, и теоретики считают, что он погиб при попытке вылета.'],
+['Максима','Прозван Лиджи, что может переводиться как «лжец». Интриган, стоявший за всеми скандалами Тринадцати.'],
+['Мегатронус','Самый сильный воитель, не щадивший никого. Из-за него погибли все Праймы, кроме одного. Считается, что он исчез в пучине звёзд и появится, когда вернётся 13-й.'],
+['13-й Прайм','Его имя вычеркнул из истории сам Нова Прайм. Летописец Новы связывает с ним два события. Первое — Эра Геноцида, из-за которой гештальты и многие другие кибертронцы стали невероятно редки. Второе — Матрица Лидерства, артефакт, который переходит из рук в руки и остаётся главным символом Кибертрона. Его творения, боты со способностями, подверглись гонениям и дегуманизации, и это продолжается по сей ворн (век).']
+].map(([a,b])=>`<li><b>${a}</b>${b}</li>`).join('');
+$('rl').innerHTML=[
+['Нова Прайм','Эпоха Основания','Создал Кибертронскую Империю на принципах абсолютной монархии. Вся власть была сосредоточена в руках Императора: сакральная, неограниченная, без институтов представительства. Затем он загадочно исчез.'],
+['Солар Прайм','Эпоха Реформ','Отошёл от абсолютной монархии и создал Совет Кибертрона, куда вошли лидеры секторов и областей поменьше. Это эволюционная демократизация «сверху», без революционного слома.','Развивал науку, чем вызвал недовольство консервативных слоёв общества.'],
+['Эстарус Прайм','Эпоха Милитаризации','Мягкость предшественника его раздражала. На фоне внешних угроз и внутренней нестабильности он начал воссоздавать сильную армию.','Последователи оказались не столь верны идеалам и предали его. Военный режим без широкой социальной опоры оказался хрупким.'],
+['Зета Прайм','Эпоха Экспансии','Доработал идеи Эстаруса и начал «Великую экспансию», тотальную аннексию миров. Она расширяла ресурсную базу и отвлекала от внутренних противоречий.'],
+['Сентинел Прайм','Эпоха Революции','Поднял самую громкую революцию в истории Кибертрона, сверг старый строй и провозгласил Кибертронскую Республику.','Старую систему разрушили, а устойчивых новых институтов не создали. Началась новая гражданская война.']
+].map(([a,b,...p])=>`<li><div><b>${a}</b><small>${b}</small></div><div>${p.map(x=>`<p>${x}</p>`).join('')}</div></li>`).join('');
+const S=[['Новая Кибертронская Республика','Кибертрон'],['Теократия Арк Нексус','Акрон'],['Милитократия Штрейнранд','Нестр'],['Республика Хейнис','Гернер'],['Королевство Лаэран','Солис'],['Федеративная демократия Механор','Мантерон'],['Народная Республика Ферумстил','Стил Фортресс']];
+$('sl').innerHTML=S.map(([a,b])=>`<li><b>${a}</b><small>Столица: ${b}</small></li>`).join('');
+const belt=a=>[...a,...a,...a,...a].map(x=>`<span>${x}</span>`).join('');
+document.querySelector('.belt.a div').innerHTML=belt(['Монархия','Реформы','Милитаризм','Экспансия','Революция','Гражданская война']);
+document.querySelector('.belt.b div').innerHTML=belt(S.map(s=>s[0]));
+
+/* Меню */
+const nav=$('nav'),bg=$('burger'),menu=o=>{nav.classList.toggle('open',o);bg.setAttribute('aria-expanded',o)};
+bg.onclick=()=>menu(!nav.classList.contains('open'));nav.onclick=()=>menu(false);addEventListener('keydown',e=>e.key==='Escape'&&menu(false));
+if(/^#p\d-\d$/.test(location.hash))requestAnimationFrame(()=>document.querySelector(location.hash)?.scrollIntoView({block:'center'}));
+
+/* Печатающаяся строка */
+if(!calm){const L=['Разрешите обратиться.','Так точно.','Никак нет.','Виноват, исправлюсь.'];let l=0,n=L[0].length,d=-1;
+ const step=()=>{n+=d;$('say').textContent=L[l].slice(0,n);let w=d>0?65:28;if(n<=0){l=(l+1)%L.length;d=1;w=350}else if(n>=L[l].length&&d>0){d=-1;w=2400}setTimeout(step,w)};setTimeout(step,2600)}
+
+/* 3D-эмблема */
+window.start3D=()=>{ if(!window.THREE)return;
+ const T=THREE,col=c=>new T.Color(c).convertSRGBToLinear(),box=$('mask');let R;try{R=new T.WebGLRenderer({antialias:true,alpha:true})}catch(e){return}
+ R.setPixelRatio(Math.min(devicePixelRatio,2));R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1;
+ const sc=new T.Scene(),cam=new T.PerspectiveCamera(30,1,.1,50);cam.position.z=8.6;
+ /* студийный свет для отражений */
+ const env=new T.Scene();env.add(new T.Mesh(new T.SphereGeometry(20,24,16),new T.MeshBasicMaterial({color:col(0x120a1c),side:T.BackSide})));
+ [[0xffffff,7,0,9,5,9,1.2,4],[0xff4fc8,6,9,-1,3,1.5,9,6],[0x6a4dff,8,-9,1,3,1.5,10,6],[0xffffff,2.6,-3,5,10,3,3,.2],[0xb58cff,1.1,3,-3,11,7,4,.2],[0xd23c9c,3,2,-9,4,10,1,6]].forEach(([c,k,x,y,z,w,h,d])=>{const m=new T.Mesh(new T.BoxGeometry(w,h,d),new T.MeshBasicMaterial({color:col(c).multiplyScalar(k*.62)}));m.position.set(x,y,z);env.add(m)});
+ const pm=new T.PMREMGenerator(R);sc.environment=pm.fromScene(env,.03).texture;
+ const key=new T.DirectionalLight(0xffffff,.8);key.position.set(-3,5,6);sc.add(key);
+ [[0xffffff,1.5,-1.5,1.9,2.6],[0xff5ccb,1.6,1.9,-1.6,2.1],[0x7a5cff,1.5,-2.3,-.9,2]].forEach(([c,k,x,y,z])=>{const l=new T.PointLight(col(c),k,7,1.6);l.position.set(x,y,z);sc.add(l)});
+ const chrome=new T.MeshPhysicalMaterial({color:col(0xe9e4f0),metalness:.55,roughness:.3,clearcoat:.6,clearcoatRoughness:.1}),
+  dark=new T.MeshPhysicalMaterial({color:col(0x1c1128),metalness:.5,roughness:.4,envMapIntensity:.7}),
+  glass=new T.MeshPhysicalMaterial({color:col(0xb77be0),metalness:.2,roughness:.08,transparent:true,opacity:.34,clearcoat:1}),
+  lamp=new T.MeshBasicMaterial({color:col(C[$('st').textContent][0]),toneMapped:false});
+ const g=new T.Group(),parts=[];sc.add(g);
+ const mk=(pts,mat,z,depth,far,bev=.025)=>{const v=pts.map(([x,y])=>[(x-160)/100,(178-y)/100]),cx=v.reduce((s,p)=>s+p[0],0)/v.length,cy=v.reduce((s,p)=>s+p[1],0)/v.length;
+  const s=new T.Shape(v.map(p=>new T.Vector2(p[0]-cx,p[1]-cy)));const geo=new T.ExtrudeGeometry(s,{depth,bevelEnabled:true,bevelThickness:bev,bevelSize:bev*.7,bevelOffset:-bev*.7,bevelSegments:3});
+  const m=new T.Mesh(geo,mat);m.position.set(cx,cy,z);g.add(m);parts.push({m,o:m.position.clone(),d:new T.Vector3(cx*far,cy*far,(z+.12)*far*1.6),r:new T.Vector3(-cy,cx,cx*.5).multiplyScalar(far*.32)});return m};
+ mk(E.rim,glass,-.5,.16,.5,.05);mk(E.back,dark,-.26,.2,.12,.04);
+ for(const f of[p=>p,flip]){mk(f(E.eye),lamp,-.02,.05,.1,.01);mk(f(E.ear),chrome,.02,.2,.75);mk(f(E.brow),chrome,.06,.24,.6);mk(f(E.cheek),chrome,.02,.2,.75);
+  const j=mk(f(E.jaw),chrome,.08,.28,.55),o=j.position;
+  E.vents.forEach(([a,b,c,d])=>{if(f===flip){a=320-a;c=320-c}const w=Math.hypot(c-a,d-b)/100,s=new T.Mesh(new T.BoxGeometry(w,.04,.03),dark);s.position.set((a+c)/200-1.6-o.x,1.78-(b+d)/200-o.y,.305);s.rotation.z=-Math.atan((d-b)/(c-a));j.add(s)})}
+ mk(E.chip,chrome,.1,.24,.7);const gem=mk(E.gem,chrome,.22,.24,1.1);
+ const tr=new T.Mesh(new T.ShapeGeometry(new T.Shape(E.tri.map(([x,y])=>new T.Vector2((x-160)/100-gem.position.x,(178-y)/100-gem.position.y)))),dark);tr.position.z=.27;tr.material=dark.clone();tr.material.side=T.DoubleSide;gem.add(tr);
+ box.prepend(R.domElement);box.classList.add('on');$('hint').hidden=false;
+ let open=calm?0:1.5,want=0,mx=0,my=0,rx=0,ry=0,vis=true,raf=0;
+ const size=()=>{const w=box.clientWidth,h=box.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();if(calm)draw(0)};
+ const draw=t=>{const goal=want+(calm?0:Math.min(scrollY/innerHeight,1)*.7+.035+.035*Math.sin(t/1100));open+=(goal-open)*(calm?1:.055);
+  rx+=(my*.22-rx)*.06;ry+=(mx*.45-ry)*.06;g.rotation.set(.1+rx,-.42+ry+(calm?0:.16*Math.sin(t/2600)),.03);
+  for(const p of parts){p.m.position.copy(p.o).addScaledVector(p.d,open);p.m.rotation.set(p.r.x*open,p.r.y*open,p.r.z*open)}R.render(sc,cam)};
+ const tick=t=>{raf=0;if(!vis)return;draw(t);raf=requestAnimationFrame(tick)};
+ onCode=c=>{lamp.color.copy(col(c));if(calm)draw(0)};
+ box.onclick=()=>{want=want?0:1;$('hint').textContent=want?'Нажмите, чтобы собрать':'Нажмите, чтобы разобрать';if(calm)draw(0)};
+ addEventListener('pointermove',e=>{mx=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1},{passive:true});
+ const ro=new ResizeObserver(size);ro.observe(box);size();
+ if(!calm){const io=new IntersectionObserver(([e])=>{vis=e.isIntersecting;if(vis&&!raf)raf=requestAnimationFrame(tick)});io.observe(box)}
+};
+}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" onload="start3D()"></script>
+</body>
+</html>
