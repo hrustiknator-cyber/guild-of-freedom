@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Карта секторов — Гильдия Свободы</title>
+<meta name="claude:search" content="Интерактивная карта вселенной сервера Guild of Freedom. На фоне спиральной галактики лежат семь цветных секторов: карту двигают, приближают и нажимают на сектор, чтобы узнать его строй, столицу и соседей.">
+<meta name="description" content="Интерактивная карта семи секторов вселенной Кибертрона для сервера [LRP] Guild of Freedom.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Russo+One&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0710;--panel:#181020;--line:#3a2c48;--ink:#f6f1fa;--dim:#b9adc6;--acc:#f3ef3c;--cut:14px;
+--cham:polygon(var(--cut) 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%,0 var(--cut))}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Golos Text",system-ui,sans-serif;display:grid;grid-template-rows:68px minmax(0,1fr)}
+h1,h2{font-family:"Russo One","Golos Text",sans-serif;font-weight:400;line-height:1.1;margin:0;text-wrap:balance}
+p{margin:0}a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:-3px}
+header{display:flex;align-items:center;gap:26px;padding:0 clamp(16px,3vw,40px);background:var(--bg);position:relative;z-index:5}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:400 19px "Russo One",sans-serif;margin-right:auto;white-space:nowrap}
+.logo svg{width:36px;height:40px;flex:none}
+nav{display:flex;gap:26px}nav a{text-decoration:none;color:var(--dim);font-size:16px;padding:10px 0}nav a:hover{color:var(--ink)}nav [aria-current]{color:var(--acc)}
+#burger{display:none;background:none;border:0;width:44px;height:44px;padding:11px}#burger svg{display:block;width:22px;height:22px}
+
+main{display:grid;grid-template-columns:minmax(320px,400px) minmax(0,1fr);min-height:0}
+aside{overflow-y:auto;background:#130c1b;padding:clamp(22px,2.4vw,36px)}
+h1{font-size:clamp(28px,2.8vw,38px)}#all>p{color:var(--dim);margin-top:12px}
+#list{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:6px}
+#list button{display:flex;align-items:center;gap:14px;width:100%;min-height:48px;text-align:left;border:0;background:#ffffff0f;padding:8px 16px;line-height:1.25;--cut:9px;clip-path:var(--cham)}
+#list button:hover,#list .hov{background:#ffffff26}
+i{flex:none;width:13px;height:13px;transform:rotate(45deg);background:var(--c)}
+#info h2{font-size:clamp(27px,2.6vw,36px);margin-top:20px}
+#info .bar{height:10px;background:var(--c);margin-top:18px;clip-path:polygon(0 0,100% 0,calc(100% - 10px) 100%,0 100%)}
+dl{margin:22px 0 0}dt{color:var(--dim);font-size:15px}dd{margin:0 0 18px;font:400 21px/1.25 "Russo One",sans-serif}
+#near{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+#near button{display:flex;align-items:center;gap:10px;min-height:44px;border:0;background:#ffffff17;padding:0 16px;font:500 16px "Golos Text",sans-serif}#near button:hover{background:#ffffff30}
+.back{border:0;background:none;padding:0;min-height:44px;color:var(--acc);font-weight:600}.back:hover{text-decoration:underline}
+.hist{display:inline-block;margin-top:14px;padding:10px 0;color:var(--dim)}.hist:hover{color:var(--ink)}
+[hidden]{display:none!important}
+
+#map{position:relative;overflow:hidden;background:#0d0a1c;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+#map.drag{cursor:grabbing}
+#map>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.sec{cursor:pointer;outline:none}
+.sec polygon{fill:var(--c);fill-opacity:.5;stroke:var(--c);stroke-width:7;stroke-opacity:.62;stroke-linejoin:round;transition:fill-opacity .25s,stroke-opacity .25s,opacity .25s}
+.sec.hov polygon,.sec:focus-visible polygon{fill-opacity:.72;stroke-opacity:1}
+.sec.on polygon{fill-opacity:.68;stroke:#fff;stroke-opacity:1;stroke-width:3.5}
+.any .sec:not(.on):not(.hov) polygon{fill-opacity:.24;stroke-opacity:.3}
+.sec text{fill:#fff;font-family:"Russo One",sans-serif;text-anchor:middle;paint-order:stroke;stroke:#0b0710;stroke-linejoin:round;pointer-events:none}
+.sec .cap{font-family:"Golos Text",sans-serif;font-weight:600;opacity:0;transition:opacity .25s}.sec.on .cap{opacity:1}
+.star{pointer-events:none}.star .h{animation:pulse 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pulse{50%{transform:scale(1.5);opacity:.25}}
+.zoom{position:absolute;right:18px;bottom:18px;display:grid;gap:8px}
+.zoom button{width:48px;height:48px;border:0;background:#181020e6;padding:13px;--cut:9px;clip-path:var(--cham)}.zoom button:hover{background:#3a2c48}
+.zoom svg{display:block;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4}
+@media(max-width:1020px){#burger{display:block}nav{display:none;position:absolute;top:68px;left:0;right:0;background:#130c1b;flex-direction:column;gap:0;padding:8px clamp(16px,3vw,40px) 20px}nav.open{display:flex}nav a{font-size:19px;padding:13px 0}}
+@media(max-width:820px){html,body{height:auto}body{display:block}header{height:68px;position:sticky;top:0}main{display:flex;flex-direction:column}#map{order:-1;height:min(56svh,96vw)}#zi,#zo{display:none}.zoom{right:10px;bottom:10px}aside{overflow:visible}#info h2{margin-top:10px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="em" viewBox="0 0 320 350"></symbol></svg>
+<header>
+<a class="logo" href="index.html"><svg aria-hidden="true"><use href="#em"/></svg>Гильдия Свободы</a>
+<nav id="nav"><a href="index.html#codex">Кодекс</a><a href="index.html#ranks">Звания</a><a href="index.html#codes">Коды</a><a href="index.html#penalty">Наказания</a><a href="index.html#history">История</a><a href="map.html" aria-current="page">Карта</a></nav>
+<button id="burger" aria-label="Меню" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 22 22" stroke="currentColor" stroke-width="2"><path d="M1 5h20M1 11h20M1 17h20"/></svg></button>
+</header>
+<main>
+<aside>
+<div id="all"><h1>Карта секторов</h1><p>После революции Сентинела Прайма колонии получили автономные права и стали секторами-государствами. Выберите любой из семи на карте или в списке.</p><ul id="list"></ul></div>
+<div id="info" hidden aria-live="polite"><button class="back" id="back">← Все секторы</button><div class="bar"></div><h2 id="iname"></h2>
+<dl><dt>Форма правления</dt><dd id="igov"></dd><dt>Столица</dt><dd id="icap"></dd></dl><div style="color:var(--dim);font-size:15px">Соседи на карте</div><div id="near"></div><a class="hist" href="index.html#sectors">История секторов</a></div>
+</aside>
+<div id="map"><svg id="svg" role="group" aria-label="Карта галактики с семью секторами"></svg>
+<div class="zoom"><button id="zi" aria-label="Приблизить"><svg viewBox="0 0 22 22"><path d="M11 3v16M3 11h16"/></svg></button><button id="zo" aria-label="Отдалить"><svg viewBox="0 0 22 22"><path d="M3 11h16"/></svg></button><button id="zr" aria-label="Показать всю карту"><svg viewBox="0 0 22 22"><path d="M3 8V3h5M14 3h5v5M19 14v5h-5M8 19H3v-5"/></svg></button></div></div>
+</main>
+<script>
+{
+/* Секторы. p — контур, l — место подписи, s — звёзды; координаты сняты с исходной карты 1079×850 */
+const D=[
+{id:'cybertron',n:'Новая Кибертронская Республика',t:['Новая','Кибертронская','Республика'],gov:'Республика',cap:'Кибертрон',c:'#d8c23a',l:[690,462],s:[[675,421]],near:['mehanor','streinrand','laeran','ark-nexus','heinis'],p:'662,312 700,296 757,287 768,297 795,350 820,415 820,500 795,560 755,610 715,640 668,657 600,650 520,632 440,604 436,598 475,520 530,488 585,452 610,430 625,390 645,345'},
+{id:'ark-nexus',n:'Теократия Арк Нексус',t:['Арк Нексус'],gov:'Теократия',cap:'Акрон',c:'#58b52a',l:[500,722],s:[[468,673]],near:['heinis','cybertron','laeran'],p:'422,625 480,645 560,665 640,684 648,690 645,750 632,808 575,823 530,818 460,795 390,755 345,715 330,688 380,662 400,650'},
+{id:'streinrand',n:'Милитократия Штрейнранд',t:['Штрейнранд'],gov:'Милитократия',cap:'Нестр',c:'#9a5be0',l:[905,250],s:[[878,186],[871,202]],near:['mehanor','cybertron','laeran'],p:'745,90 770,65 815,40 865,26 880,30 915,75 965,155 1005,225 1030,275 1038,325 1030,390 1010,470 985,540 966,567 900,565 840,558 823,548 832,490 836,430 828,395 800,320 775,250 757,180'},
+{id:'heinis',n:'Республика Хейнис',t:['Хейнис'],gov:'Республика',cap:'Гернер',c:'#1fb5a8',l:[345,612],s:[[342,571]],near:['ferumstil','ark-nexus','cybertron'],p:'265,562 300,535 345,510 376,500 400,535 429,570 412,605 390,648 360,665 326,677 300,660 278,620 266,585'},
+{id:'laeran',n:'Королевство Лаэран',t:['Лаэран'],gov:'Королевство',cap:'Солис',c:'#2f6bff',l:[800,716],s:[[792,671]],near:['streinrand','cybertron','ark-nexus'],p:'815,568 870,585 920,598 950,598 955,610 935,660 895,720 835,782 780,800 700,808 658,809 653,800 660,740 672,695 730,660 780,620'},
+{id:'mehanor',n:'Федеративная демократия Механор',t:['Механор'],gov:'Федеративная демократия',cap:'Мантерон',c:'#e07a4a',l:[500,200],s:[[417,186]],near:['ferumstil','cybertron','streinrand'],p:'270,248 300,205 345,150 392,100 440,78 520,70 620,74 706,90 728,112 741,150 744,200 743,258 733,266 700,280 662,292 600,278 532,266 500,283 440,325 390,372 368,388 350,386 330,370 300,320'},
+{id:'ferumstil',n:'Народная Республика Ферумстил',t:['Ферумстил'],gov:'Народная республика',cap:'Стил Фортресс',c:'#6a3dff',l:[188,446],s:[[186,403]],near:['mehanor','heinis'],p:'122,254 160,249 225,249 238,258 262,305 300,365 345,422 336,490 328,498 270,528 228,556 226,600 240,650 262,690 278,712 270,725 205,778 190,776 160,735 100,635 60,560 37,505 50,440 85,340'}
+];
+const $=i=>document.getElementById(i),by=Object.fromEntries(D.map(d=>[d.id,d])),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+D.forEach(d=>{const q=d.p.split(' ').map(a=>a.split(',').map(Number)),x=q.map(a=>a[0]),y=q.map(a=>a[1]);d.b=[Math.min(...x),Math.min(...y),Math.max(...x),Math.max(...y)]});
+
+/* Эмблема в шапке */
+{const f=p=>p.map(([x,y])=>[320-x,y]),g=(p,c)=>`<polygon points="${p.join(' ')}" fill="${c}"/>`,t=(p,c)=>g(p,c)+g(f(p),c);
+const rim=[[160,10],[142,14],[132,30],[118,41],[80,30],[58,32],[45,46],[33,98],[22,130],[6,150],[11,205],[28,244],[84,275],[96,303],[160,345]],back=[[160,24],[147,34],[142,50],[118,59],[74,45],[60,54],[46,114],[25,150],[30,206],[40,223],[96,257],[107,290],[160,323]];
+$('em').innerHTML=t(rim,'#75697f')+t(back,'#1d1526')+t([[58,159],[137,169],[147,185],[98,199]],'#4be08a')+[[[72,62],[101,79],[50,143]],[[105,81],[142,67],[120,122],[143,152],[139,163],[47,150]],[[36,157],[94,214],[102,250],[45,218]],[[96,206],[157,190],[157,311],[122,288],[113,264]]].map(p=>t(p,'#fff')).join('')+g([[148,158],[160,172],[172,158],[179,168],[167,183],[153,183],[141,168]],'#fff')+g([[160,46],[193,122],[160,161],[127,122]],'#fff')+g([[131,121],[189,121],[160,137]],'#1d1526')}
+
+/* Галактика: рисуется один раз на холсте и ложится картинкой под секторы */
+const X0=-560,Y0=-460,GW=2200,GH=1780,CX=520,CY=435;
+const galaxy=()=>{const c=document.createElement('canvas');c.width=GW;c.height=GH;const g=c.getContext('2d');
+ let sd=7;const r=()=>{let t=sd+=0x6D2B79F5;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296},n=()=>(r()+r()+r()-1.5)/1.5;
+ g.fillStyle='#0d0a1c';g.fillRect(0,0,GW,GH);g.translate(-X0,-Y0);
+ const blob=(x,y,q,col,a)=>{const G=g.createRadialGradient(x,y,0,x,y,q);G.addColorStop(0,`rgba(${col},${a})`);G.addColorStop(1,`rgba(${col},0)`);g.fillStyle=G;g.fillRect(x-q,y-q,2*q,2*q)};
+ blob(CX,CY,980,'70,84,150',.75);
+ /* четыре рукава логарифмической спирали, отходящие от концов перемычки */
+ const arm=(k,t,sp)=>{const R=150*Math.exp(.27*t),a=-.86+k*Math.PI/2+t+n()*sp;const q=R*(1+n()*sp*.6);return[CX+Math.cos(a)*q,CY+Math.sin(a)*q,R]};
+ g.globalCompositeOperation='lighter';
+ for(let i=0;i<620;i++){const[x,y]=arm(i%4,r()*7.4,.16);blob(x,y,50+r()*80,r()<.72?'96,120,190':'150,90,170',.05+r()*.05)}
+ g.globalCompositeOperation='source-over';
+ for(let i=0;i<340;i++){const[x,y]=arm(i%4,r()*7.4-.16,.07);blob(x,y,16+r()*34,'30,14,28',.22)}
+ g.globalCompositeOperation='lighter';
+ for(let i=0;i<30000;i++){const[x,y]=arm(i%4,r()*7.6,.2+r()*.24),s=r()<.03?2.4:.5+r();g.fillStyle=`rgba(${r()<.6?'190,220,255':'255,238,214'},${.2+r()*.6})`;g.fillRect(x,y,s,s)}
+ for(let i=0;i<620;i++){const[x,y]=arm(i%4,.5+r()*7,.09);blob(x,y,2+r()*7,'255,70,110',.75)}
+ for(let i=0;i<5000;i++){g.fillStyle=`rgba(225,225,255,${r()*.6})`;const s=.5+r()*1.2;g.fillRect(X0+r()*GW,Y0+r()*GH,s,s)}
+ /* ядро с перемычкой */
+ g.globalCompositeOperation='source-over';g.save();g.translate(CX,CY);g.rotate(-.86);g.scale(1,.4);blob(0,0,250,'238,205,140',.8);blob(0,0,120,'255,240,200',.75);
+ for(let i=0;i<5000;i++){g.fillStyle=`rgba(255,240,205,${r()*.5})`;g.fillRect(n()*250,n()*230,1.1,2)}g.restore();
+ return c};
+
+const svg=$('svg'),map=$('map');
+svg.innerHTML=`<image id="gal" x="${X0}" y="${Y0}" width="${GW}" height="${GH}"/>`+D.map(d=>`<g class="sec" data-id="${d.id}" tabindex="0" role="button" aria-label="${d.n}" style="--c:${d.c}"><polygon points="${d.p}"/>${d.s.map(([x,y])=>`<g class="star" transform="translate(${x} ${y})"><circle class="h" r="11" fill="${d.c}" opacity=".6"/><circle r="5" fill="#fff"/></g>`).join('')}<text data-l></text><text class="cap"></text></g>`).join('');
+setTimeout(()=>galaxy().toBlob(b=>$('gal').setAttribute('href',URL.createObjectURL(b)),'image/jpeg',.92),30);
+const secs=[...svg.querySelectorAll('.sec')];
+
+/* Камера */
+let W=1,H=1,cam={x:540,y:425,w:1130},raf=0,cur=null;
+const fitBox=([a,b,c,d],pad)=>({x:(a+c)/2,y:(b+d)/2,w:Math.max(c-a+pad*2,(d-b+pad*2)*W/H)});
+const home=()=>fitBox([30,20,1045,830],18);
+const clamp=()=>{const max=Math.min(home().w*1.25,GW,GH*W/H);cam.w=Math.min(max,Math.max(190,cam.w));const h=cam.w*H/W;
+ cam.x=Math.min(X0+GW-cam.w/2,Math.max(X0+cam.w/2,cam.x));cam.y=Math.min(Y0+GH-h/2,Math.max(Y0+h/2,cam.y))};
+const paint=()=>{clamp();const h=cam.w*H/W,k=cam.w/W;svg.setAttribute('viewBox',`${cam.x-cam.w/2} ${cam.y-h/2} ${cam.w} ${h}`);
+ /* подписи держат размер на экране */
+ const f=(W<560?12:17)*k;D.forEach((d,i)=>{const[t,c]=secs[i].querySelectorAll('text'),[x,y]=d.l;
+  t.style.fontSize=f+'px';t.style.strokeWidth=f*.26;t.innerHTML=d.t.map((s,j)=>`<tspan x="${x}" y="${y+j*f*1.12}">${s}</tspan>`).join('');
+  c.style.fontSize=f*.86+'px';c.style.strokeWidth=f*.26;c.setAttribute('x',d.s[0][0]);c.setAttribute('y',d.s[0][1]-14-f*.3);c.textContent=d.cap})};
+const fly=to=>{cancelAnimationFrame(raf);if(calm){cam=to;return paint()}const a={...cam},t0=performance.now();
+ const st=t=>{const q=Math.min(1,Math.max(0,(t-t0)/650)),e=1-(1-q)**3;cam={x:a.x+(to.x-a.x)*e,y:a.y+(to.y-a.y)*e,w:a.w*(to.w/a.w)**e};paint();if(q<1)raf=requestAnimationFrame(st)};raf=requestAnimationFrame(st)};
+const zoom=(f,px=W/2,py=H/2)=>{const k=cam.w/W,wx=cam.x+(px-W/2)*k,wy=cam.y+(py-H/2)*k,w=Math.min(home().w*1.25,Math.max(190,cam.w*f)),q=w/cam.w;return{x:wx+(cam.x-wx)*q,y:wy+(cam.y-wy)*q,w}};
+
+/* Выбор сектора */
+const pick=(id,hash=true)=>{cur=by[id]?id:null;const d=by[cur];
+ secs.forEach(s=>s.classList.toggle('on',s.dataset.id===cur));svg.classList.toggle('any',!!d);$('all').hidden=!!d;$('info').hidden=!d;
+ if(d){$('info').style.setProperty('--c',d.c);$('iname').textContent=d.n;$('igov').textContent=d.gov;$('icap').textContent=d.cap;
+  $('near').innerHTML=d.near.map(n=>`<button data-id="${n}" style="--c:${by[n].c}"><i></i>${n==='cybertron'?'Новая Кибертронская Республика':by[n].t[0]}</button>`).join('')}
+ if(hash)history.replaceState(null,'',d?'#'+cur:location.pathname+location.search);
+ fly(d?fitBox(d.b,70):home())};
+$('list').innerHTML=D.map(d=>`<li><button data-id="${d.id}" style="--c:${d.c}"><i></i>${d.n}</button></li>`).join('');
+const hov=(id,on)=>document.querySelectorAll(`.sec[data-id="${id}"],#list [data-id="${id}"]`).forEach(e=>e.classList.toggle('hov',on));
+document.querySelector('aside').onclick=e=>{const b=e.target.closest('[data-id]');if(b)pick(b.dataset.id)};
+$('back').onclick=()=>{const last=cur;pick(null);$('list').querySelector(`[data-id="${last}"]`)?.focus({preventScroll:true})};
+[...secs,...$('list').querySelectorAll('button')].forEach(e=>{e.addEventListener('pointerenter',()=>hov(e.dataset.id,true));e.addEventListener('pointerleave',()=>hov(e.dataset.id,false))});
+secs.forEach(s=>s.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(s.dataset.id)}});
+
+/* Мышь, палец, щипок, колесо */
+const P=new Map();let moved=0,gap=0,down=null;
+svg.addEventListener('pointerdown',e=>{cancelAnimationFrame(raf);P.set(e.pointerId,[e.clientX,e.clientY]);if(P.size===1){moved=0;down=e.target.closest('.sec')?.dataset.id}else moved=99;gap=0;svg.setPointerCapture(e.pointerId)});
+svg.addEventListener('pointermove',e=>{const o=P.get(e.pointerId);if(!o)return;const dx=e.clientX-o[0],dy=e.clientY-o[1];P.set(e.pointerId,[e.clientX,e.clientY]);
+ moved+=Math.abs(dx)+Math.abs(dy);if(moved<6)return;map.classList.add('drag');const k=cam.w/W/P.size;cam.x-=dx*k;cam.y-=dy*k;
+ if(P.size===2){const[a,b]=[...P.values()],g=Math.hypot(a[0]-b[0],a[1]-b[1]),r=svg.getBoundingClientRect();if(gap&&g)cam=zoom(gap/g,(a[0]+b[0])/2-r.left,(a[1]+b[1])/2-r.top);gap=g}paint()});
+const up=e=>{if(!P.delete(e.pointerId))return;gap=0;if(P.size)return;map.classList.remove('drag');if(e.type==='pointerup'&&moved<6&&down)pick(down)};
+svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',up);
+map.addEventListener('wheel',e=>{e.preventDefault();cancelAnimationFrame(raf);const r=svg.getBoundingClientRect();cam=zoom(Math.exp(Math.max(-90,Math.min(90,e.deltaMode?e.deltaY*30:e.deltaY))*.0022),e.clientX-r.left,e.clientY-r.top);paint()},{passive:false});
+$('zi').onclick=()=>fly(zoom(.62));$('zo').onclick=()=>fly(zoom(1.6));$('zr').onclick=()=>pick(null);
+addEventListener('hashchange',()=>pick(location.hash.slice(1),false));
+
+const nav=$('nav'),bg=$('burger'),menu=o=>{nav.classList.toggle('open',o);bg.setAttribute('aria-expanded',o)};
+bg.onclick=()=>menu(!nav.classList.contains('open'));
+addEventListener('keydown',e=>{if(e.key==='Escape'){if(nav.classList.contains('open'))menu(false);else if(cur)pick(null)}});
+
+let first=true;const ro=new ResizeObserver(()=>{W=map.clientWidth||1;H=map.clientHeight||1;cam=cur?fitBox(by[cur].b,70):home();paint();if(first){first=false;const h=location.hash.slice(1);if(by[h])pick(h,false)}});ro.observe(map);
+}
+</script>
+</body>
+</html>

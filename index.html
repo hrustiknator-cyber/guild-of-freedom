@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Гильдия Свободы</title>
-<meta name="claude:search" content="Сайт LRP-сервера Garry's Mod «Guild of Freedom» по миру Кибертрона. Здесь читают кодекс с поиском по пунктам, звания и уровни допуска, коды безопасности, шкалу очков нарушения и историю Кибертрона. Тёмная страница с фиолетовым свечением, жёлтым акцентом и трёхмерной эмблемой, которая разбирается на пластины.">
+<meta name="claude:search" content="Сайт LRP-сервера Garry's Mod «Guild of Freedom» по миру Кибертрона. Здесь читают кодекс с поиском по пунктам, звания и уровни допуска, коды безопасности, шкалу очков нарушения и историю Кибертрона, а на отдельной странице — интерактивную карту семи секторов. Тёмная страница с фиолетовым свечением, жёлтым акцентом и трёхмерной эмблемой, которая разбирается на пластины.">
 <meta name="description" content="Гильдия Свободы: кодекс, звания, коды безопасности и история Кибертрона для сервера [LRP] Guild of Freedom в Garry's Mod.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -122,7 +122,8 @@ input[type=range]::-moz-range-thumb{width:26px;height:38px;border:0;border-radiu
 .hist{background:linear-gradient(#1b1030,#0b0710 26%)}
 .chaps{display:flex;gap:10px;overflow-x:auto;padding-bottom:12px}.chaps a{flex:none;text-decoration:none;background:#ffffff14;padding:10px 18px;min-height:44px;font-weight:500}.chaps a:hover{background:#ffffff2b}
 .ch{padding-top:clamp(56px,7vw,96px)}.ch>h3{font-size:clamp(27px,3.2vw,42px);margin-bottom:14px}.ch>p{color:var(--dim)}
-.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;margin-top:32px}.tri h4,.duo h4{font:400 22px/1.2 "Russo One",sans-serif;margin:0 0 12px;color:var(--acc)}.tri p+p{margin-top:12px}
+.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;margin-top:32px}.quad{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:32px}.quad>div{background:var(--panel);clip-path:var(--cham);--cut:26px;padding:clamp(26px,3vw,42px)}.quad p{color:#ddd2e6}
+.tri h4,.duo h4,.quad h4{font:400 22px/1.2 "Russo One",sans-serif;margin:0 0 12px;color:var(--acc)}.tri p+p{margin-top:12px}
 .tri p,.duo p{color:#ddd2e6}
 .primes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:32px}
 .primes li{background:var(--panel);clip-path:var(--cham);padding:24px;font-size:16px;line-height:1.5;color:var(--dim)}
@@ -133,14 +134,14 @@ input[type=range]::-moz-range-thumb{width:26px;height:38px;border:0;border-radiu
 .loop{display:flex;flex-wrap:wrap;gap:6px;margin-top:20px}.loop li{flex:1 1 150px;background:var(--acc);color:#15101a;font:400 17px/1.1 "Russo One",sans-serif;padding:18px 14px 18px 30px;clip-path:polygon(0 0,calc(100% - 16px) 0,100% 50%,calc(100% - 16px) 100%,0 100%,16px 50%)}
 .duo{display:grid;grid-template-columns:1.4fr 1fr;gap:48px;margin-top:32px}.duo dl{margin:0}.duo dt{font-weight:600;margin-top:18px}.duo dt:first-child{margin-top:0}.duo dd{margin:4px 0 0;color:#ddd2e6}
 .sect{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:32px}
-.sect li{grid-column:span 2;background:var(--panel);clip-path:var(--cham);padding:26px}.sect li:first-child{grid-column:span 6;background:var(--acc);color:#15101a}
+.sect li{grid-column:span 2;background:var(--panel);clip-path:var(--cham)}.sect a{display:block;height:100%;padding:26px;text-decoration:none}.sect a:hover b{text-decoration:underline}.sect li:first-child a:focus-visible{outline-color:#15101a}.sect li:first-child{grid-column:span 6;background:var(--acc);color:#15101a}
 .sect small{font-size:15px;color:var(--dim);display:block}.sect li:first-child small{color:#15101a}.sect b{font:400 24px/1.15 "Russo One",sans-serif;display:block;margin-bottom:12px}.sect li:first-child b{font-size:clamp(27px,3.6vw,46px)}
 
 footer{background:#130c1b;padding:56px 0}footer .wrap{display:grid;grid-template-columns:auto 1fr auto;gap:32px;align-items:center}footer svg{width:74px;height:82px}#fb{display:flex;flex-wrap:wrap;gap:12px}footer p{color:var(--dim);font-size:16px}
 
 @media(max-width:1020px){#burger{display:block}nav{display:none;position:absolute;top:68px;left:0;right:0;background:#130c1b;flex-direction:column;gap:0;padding:8px clamp(16px,4vw,48px) 20px}nav.open{display:flex}nav a{font-size:19px;padding:13px 0}
 .laws ol{grid-template-columns:1fr 1fr}.primes{grid-template-columns:1fr 1fr}.primes li:last-child{grid-column:span 2}.classes{grid-template-columns:repeat(3,minmax(0,1fr))}.console{grid-template-columns:1fr}.keys{grid-template-columns:1fr 1fr}.keys button{min-height:68px}}
-@media(max-width:760px){.docs,.talk,.tri,.duo,.terms,.rul li{grid-template-columns:1fr}.tri,.terms{gap:28px}
+@media(max-width:760px){.docs,.talk,.tri,.quad,.duo,.terms,.rul li{grid-template-columns:1fr}.tri,.terms{gap:28px}
 .hero .wrap{grid-template-columns:1fr}.hero{padding-top:96px}#mask{width:100%;max-width:440px;margin:0 auto}
 .tier{grid-template-columns:1fr;gap:16px}.tier .plates{width:100%!important}.plate{padding:16px;gap:4px;flex-direction:column}.plate span{font-size:15px;line-height:1.25}
 .sect li{grid-column:span 6}footer .wrap{grid-template-columns:1fr}}
@@ -153,7 +154,7 @@ footer{background:#130c1b;padding:56px 0}footer .wrap{display:grid;grid-template
 
 <header><div class="wrap">
 <a class="logo" href="#top"><svg aria-hidden="true"><use href="#em"/></svg>Гильдия Свободы</a>
-<nav id="nav"><a href="#codex">Кодекс</a><a href="#ranks">Звания</a><a href="#codes">Коды</a><a href="#penalty">Наказания</a><a href="#history">История</a></nav>
+<nav id="nav"><a href="#codex">Кодекс</a><a href="#ranks">Звания</a><a href="#codes">Коды</a><a href="#penalty">Наказания</a><a href="#history">История</a><a href="map.html">Карта</a></nav>
 <a class="state" href="#codes"><i></i><span><span class="kw">Код </span><span id="st">GREEN</span></span></a>
 <button id="burger" aria-label="Меню" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 22 22" stroke="currentColor" stroke-width="2"><path d="M1 5h20M1 11h20M1 17h20"/></svg></button>
 </div></header>
@@ -190,7 +191,7 @@ footer{background:#130c1b;padding:56px 0}footer .wrap{display:grid;grid-template
 </div></section>
 
 <section class="hist" id="history"><div class="wrap"><div class="head"><h2>Историческая сводка</h2><p>Всё, что известно о Кибертроне: от спорного рождения планеты до семи секторов.</p></div>
-<div class="chaps"><a href="#origin">Рождение планеты</a><a href="#primes">Тринадцать Праймов</a><a href="#genocide">Эра Геноцида</a><a href="#rulers">Правители</a><a href="#solar">Эпоха Солара</a><a href="#sectors">Семь секторов</a></div>
+<div class="chaps"><a href="#origin">Рождение планеты</a><a href="#primes">Тринадцать Праймов</a><a href="#genocide">Эра Геноцида</a><a href="#rulers">Правители</a><a href="#power">Власть и общество</a><a href="#solar">Эпоха Солара</a><a href="#sectors">Семь секторов</a></div>
 
 <div class="ch" id="origin"><h3>Рождение планеты</h3><p>Единой версии создания Кибертрона нет. Великие умы разных эпох выдвигали теории, которые актуальны до сих пор.</p>
 <div class="tri"><div><h4>Праймус</h4><p>Первые теории перекликаются с религиозными догматами о великом создателе, аксиоме-создателе Праймусе. Вера разошлась по всему Кибертрону и за его границы. В её основе идея, что Кибертрон не просто сложный механизм, а машина, воспроизводящая кибертронских существ.</p><p>Подтверждение: первичные племена, в которые входили 13 Первых Праймов, самые ранние и лучше всего зафиксированные личности Кибертрона.</p></div>
@@ -210,11 +211,17 @@ footer{background:#130c1b;padding:56px 0}footer .wrap{display:grid;grid-template
 <p>Цикл отражает классическую динамику смены форм правления: от централизации через кризис к попытке нового устройства.</p>
 <ol class="loop"><li>Монархия</li><li>Реформы</li><li>Милитаризм</li><li>Экспансия</li><li>Революция</li><li>Гражданская война</li></ol></div>
 
+<div class="ch" id="power"><h3>Власть и общество</h3><p>Как Праймы получали власть и чем она оборачивалась для кибертронцев и других рас.</p>
+<div class="quad"><div><h4>Функционализм</h4><p>Решение проблем всего Кибертрона или погибель равноправия и плюрализма? Придя к власти, Эстарус Прайм выдвинул идею заковать трансформеров в рамки их альтмодов, чтобы облегчить управление массами.</p></div>
+<div><h4>Переход власти</h4><p>Власть переходила после смерти Прайма или его отставки. Нового избирал сенат из числа сенаторов или важных политических деятелей, после чего проходило традиционное возвышение кибертронца до Прайма.</p></div>
+<div><h4>Влияние автократии</h4><p>Прайм стал высшим представителем исполнительной и законодательной власти, и кибертронцы начали переживать больше репрессий, чем в большинство эпох существования их расы. Высшие чины, сенаторы, всё сильнее прибирали власть к своим манипуляторам и лишили народ гласности.</p></div>
+<div><h4>Иные расы</h4><p>Расы, которые встречали кибертронцы, выжигались без остатка и исключений. Лишь некоторая часть избежала уничтожения, переселившись подальше от территорий Империи.</p></div></div></div>
+
 <div class="ch" id="solar"><h3>Эпоха Солара Прайма</h3>
 <div class="duo"><div><h4>Важные личности</h4><dl><dt>Солар Прайм</dt><dd>Ввёл двухпалатный парламент и сенат.</dd><dt>Росум</dt><dd>Учёный-медик. Занимался модифицированием кибертронцев и воссозданием искусственного корпуса. Информация засекречена. Репрессирован при Соларе Прайме.</dd><dt>Дай Атлас</dt><dd>Искусный фехтовальщик и политик, спокойный и рассудительный бот. При нём построен Единый сенаторский архив (Е.С.А.).</dd><dt>Дезарус</dt><dd>Открытый популист. Выступал против власти Солара и считал его слабым правителем.</dd></dl></div>
 <div><h4>Политические силы</h4><dl><dt>Суверенные союзы рабочих и креолов (ССРиК)</dt><dd>Освещали проблемы рабочих на шахтах и угнетение креолов.</dd><dt>Империалистическое движение кибертронцев (ИДК)</dt><dd>Выступало за возрождение традиций и абсолютной власти Прайма.</dd></dl></div></div></div>
 
-<div class="ch" id="sectors"><h3>Семь секторов</h3><p>После революции Сентинела Прайма колонии получили автономные права и распределились на сектора-государства. В центре всего стоит Новая Кибертронская Федерация.</p><ul class="sect" id="sl"></ul></div>
+<div class="ch" id="sectors"><h3>Семь секторов</h3><p>После революции Сентинела Прайма колонии получили автономные права и распределились на сектора-государства. В центре всего стоит Новая Кибертронская Федерация.</p><a class="btn" style="margin-top:24px" href="map.html">Открыть карту</a><ul class="sect" id="sl"></ul></div>
 </div></section>
 </main>
 
@@ -335,8 +342,8 @@ $('rl').innerHTML=[
 ['Зета Прайм','Эпоха Экспансии','Доработал идеи Эстаруса и начал «Великую экспансию», тотальную аннексию миров. Она расширяла ресурсную базу и отвлекала от внутренних противоречий.'],
 ['Сентинел Прайм','Эпоха Революции','Поднял самую громкую революцию в истории Кибертрона, сверг старый строй и провозгласил Кибертронскую Республику.','Старую систему разрушили, а устойчивых новых институтов не создали. Началась новая гражданская война.']
 ].map(([a,b,...p])=>`<li><div><b>${a}</b><small>${b}</small></div><div>${p.map(x=>`<p>${x}</p>`).join('')}</div></li>`).join('');
-const S=[['Новая Кибертронская Республика','Кибертрон'],['Теократия Арк Нексус','Акрон'],['Милитократия Штрейнранд','Нестр'],['Республика Хейнис','Гернер'],['Королевство Лаэран','Солис'],['Федеративная демократия Механор','Мантерон'],['Народная Республика Ферумстил','Стил Фортресс']];
-$('sl').innerHTML=S.map(([a,b])=>`<li><b>${a}</b><small>Столица: ${b}</small></li>`).join('');
+const S=[['Новая Кибертронская Республика','Кибертрон','cybertron'],['Теократия Арк Нексус','Акрон','ark-nexus'],['Милитократия Штрейнранд','Нестр','streinrand'],['Республика Хейнис','Гернер','heinis'],['Королевство Лаэран','Солис','laeran'],['Федеративная демократия Механор','Мантерон','mehanor'],['Народная Республика Ферумстил','Стил Фортресс','ferumstil']];
+$('sl').innerHTML=S.map(([a,b,id])=>`<li><a href="map.html#${id}"><b>${a}</b><small>Столица: ${b}</small></a></li>`).join('');
 const belt=a=>[...a,...a,...a,...a].map(x=>`<span>${x}</span>`).join('');
 document.querySelector('.belt.a div').innerHTML=belt(['Монархия','Реформы','Милитаризм','Экспансия','Революция','Гражданская война']);
 document.querySelector('.belt.b div').innerHTML=belt(S.map(s=>s[0]));
