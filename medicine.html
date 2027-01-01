@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Медицина — Гильдия Свободы</title>
+<meta name="description" content="Устройство кибертронца: интерактивная схема семи модулей тела для сервера [LRP] Guild of Freedom.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Russo+One&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0710;--panel:#181020;--line:#3a2c48;--ink:#f6f1fa;--dim:#b9adc6;--acc:#f3ef3c;--mag:#8f2a72;--vio:#46308c;--code:#4be08a;--cut:18px;
+--cham:polygon(var(--cut) 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%,0 var(--cut))}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Russo One","Golos Text",sans-serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+p{margin:0;max-width:68ch;text-wrap:pretty}a{color:inherit}button{font:inherit;color:inherit;border:0;cursor:pointer}[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--acc);outline-offset:-3px}
+.wrap{width:min(1240px,100% - clamp(32px,8vw,96px));margin-inline:auto}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 28px;text-decoration:none;font-weight:600;--cut:12px;clip-path:var(--cham);background:#ffffff1f;transition:background .2s}.btn:hover{background:#ffffff38}
+header{position:fixed;inset:0 0 auto;z-index:10;background:#0b0710e0;backdrop-filter:blur(14px)}
+header .wrap{display:flex;align-items:center;gap:28px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:400 19px "Russo One",sans-serif;margin-right:auto;white-space:nowrap}.logo svg{width:36px;height:40px;flex:none}
+nav{display:flex;gap:26px}nav a{text-decoration:none;color:var(--dim);font-size:16px;padding:10px 0}nav a:hover{color:var(--ink)}nav [aria-current]{color:var(--acc)}
+#burger{display:none;background:none;width:44px;height:44px;padding:11px}#burger svg{display:block;width:22px;height:22px}
+
+main{padding:68px 0 72px;background:radial-gradient(46% 720px at 30% 420px,#46308c 0,#46308c00 100%),radial-gradient(38% 620px at 12% 760px,#8f2a72b0 0,#8f2a7200 100%),var(--bg)}
+.lab{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px 48px;align-items:start;padding-top:32px}
+.head{grid-column:2;grid-row:1}.head h1{font-size:clamp(38px,4.4vw,58px)}.head p{color:#e2d8ea;margin-top:14px}
+.side{grid-column:2;grid-row:2}
+.fig{grid-column:1;grid-row:1/3;position:relative;height:clamp(560px,calc(100svh - 120px),780px);margin-left:-24px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+#bot.zoom{-webkit-mask:linear-gradient(#0000,#000 12%,#000 84%,#0000),linear-gradient(90deg,#0000,#000 14%,#000 86%,#0000);-webkit-mask-composite:source-in;mask:linear-gradient(#0000,#000 12%,#000 84%,#0000),linear-gradient(90deg,#0000,#000 14%,#000 86%,#0000);mask-composite:intersect}
+#back{position:absolute;left:24px;bottom:8px;background:#3a2c48;min-height:46px;padding:0 22px}#back:hover{background:#55416a}
+
+.pl{fill:#140c20;fill-opacity:.72;stroke:#a78fd0;stroke-width:1.5;stroke-linejoin:round;transition:stroke-opacity .4s}
+.in{fill:none;stroke:#a78fd0;stroke-opacity:.28;stroke-width:1}
+.o{cursor:pointer;transition:opacity .35s}.o .hit{fill:transparent}
+.o .sh{transition:filter .35s}.o:hover .sh,.o.on .sh{filter:brightness(1.25) drop-shadow(0 0 5px var(--c))}
+.pick .o:not(.on):not(:hover){opacity:.3}
+.core{transform-origin:141.5px 134px;animation:beat 2.4s ease-in-out infinite}@keyframes beat{50%{transform:scale(1.09)}}
+.fl{fill:none;stroke:var(--c);stroke-width:2;stroke-linecap:round;stroke-dasharray:1 7;opacity:.5;animation:go 1.1s linear infinite;transition:opacity .35s;pointer-events:none}
+@keyframes go{to{stroke-dashoffset:-8}}
+.pick .fl,.sys .fl{opacity:0}.pick .fl.on{opacity:.75}.sys .fl.on{opacity:1;stroke-width:2.8}
+.sys .o:not(.on):not(:hover){opacity:.22}
+.lb{cursor:pointer;transition:opacity .25s}.lb path{fill:none;stroke:var(--c);stroke-width:1.5;stroke-linejoin:round}.lb text{font:400 14.5px "Russo One",sans-serif;fill:var(--ink)}.lb circle{fill:var(--c)}
+.lb:hover text{fill:var(--acc)}.zoom .lb{opacity:0;pointer-events:none}
+
+.mods{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}.mods button:last-child{grid-column:span 2}
+.mods button,.ways button{display:flex;align-items:center;gap:12px;min-height:48px;padding:8px 16px;text-align:left;background:#ffffff14;--cut:10px;clip-path:var(--cham);font-weight:500;font-size:16px;line-height:1.2;transition:background .2s}
+.mods button:hover,.ways button:hover{background:#ffffff2b}.mods i,.ways i{width:11px;height:11px;flex:none;background:var(--c);transform:rotate(45deg)}
+.side [aria-pressed=true]{background:var(--acc)!important;color:#15101a}.side [aria-pressed=true] i{background:#15101a}
+.cap{color:var(--dim);font-size:15px;margin-top:20px}.ways{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}.ways button{padding:8px 12px;gap:10px;font-size:16px}
+#card{background:var(--panel);clip-path:var(--cham);--cut:26px;padding:clamp(22px,2.2vw,30px);min-height:338px;border-top:4px solid var(--c,var(--acc))}
+#card h2{font-size:clamp(25px,2.5vw,34px)}#card p{margin-top:14px;color:#ddd2e6}
+#card .rel{margin-top:20px;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;color:var(--dim);font-size:16px}
+#card .rel button{background:none;padding:8px 0;min-height:44px;color:var(--ink);font-weight:500;text-decoration:underline;text-decoration-color:var(--acc);text-underline-offset:5px}#card .rel button:hover{color:var(--acc)}
+footer{background:#130c1b;padding:56px 0}footer .wrap{display:grid;grid-template-columns:auto 1fr auto;gap:32px;align-items:center}footer svg{width:74px;height:82px}footer p{color:var(--dim);font-size:16px}
+
+@media(max-width:1020px){#burger{display:block}nav{display:none;position:absolute;top:68px;left:0;right:0;background:#130c1b;flex-direction:column;gap:0;padding:8px clamp(16px,4vw,48px) 20px}nav.open{display:flex}nav a{font-size:19px;padding:13px 0}}
+@media(max-width:900px){.lab{grid-template-columns:minmax(0,1fr);gap:20px;padding-top:32px}.head,.fig,.side{grid-column:1;grid-row:auto}.fig{height:min(112vw,620px);margin:0}#back{left:0;bottom:0}footer .wrap{grid-template-columns:1fr}#card{min-height:0}}
+@media(max-width:900px){main{background:radial-gradient(90% 620px at 50% 420px,#46308c 0,#46308c00 100%),var(--bg)}.fig{scroll-margin-top:76px}}
+@media(max-width:600px){#bot:not(.zoom):not(.sys){-webkit-mask:linear-gradient(#000 82%,#0000);mask:linear-gradient(#000 82%,#0000)}.mods button{padding:8px 12px;gap:10px;font-size:16px}.ways{grid-template-columns:1fr}.lb{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="em" viewBox="0 0 320 350"></symbol></svg>
+<header><div class="wrap">
+<a class="logo" href="index.html"><svg aria-hidden="true"><use href="#em"/></svg>Гильдия Свободы</a>
+<nav id="nav"><a href="index.html#codex">Кодекс</a><a href="index.html#ranks">Звания</a><a href="index.html#codes">Коды</a><a href="index.html#penalty">Наказания</a><a href="index.html#history">История</a><a href="medicine.html" aria-current="page">Медицина</a><a href="map.html">Карта</a></nav>
+<button id="burger" aria-label="Меню" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 22 22" stroke="currentColor" stroke-width="2"><path d="M1 5h20M1 11h20M1 17h20"/></svg></button>
+</div></header>
+
+<main><div class="wrap lab">
+<div class="head"><h1>Медицина</h1><p>Семь модулей, на которых держится тело кибертронца. Выберите модуль на схеме или в списке.</p></div>
+<div class="fig" id="fig"><svg id="bot" aria-hidden="true"></svg><button class="btn" id="back" hidden>Всё тело</button></div>
+<div class="side">
+<div id="card" aria-live="polite"></div>
+<div class="mods" id="mods" role="group" aria-label="Модули"></div>
+<p class="cap" id="wc">Что проходит по телу</p><div class="ways" id="ways" role="group" aria-labelledby="wc"></div>
+</div></div></main>
+
+<footer><div class="wrap"><svg aria-hidden="true"><use href="#em"/></svg><p>Сайт и все данные на нём сделаны исключительно для сервера «[LRP] Guild of Freedom» и не могут быть использованы на других серверах.</p><a class="btn" href="index.html">На главную</a></div></footer>
+
+<script>
+const $=i=>document.getElementById(i), calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const flip=p=>p.map(([x,y])=>[320-x,y]).reverse(), sym=h=>[...h,...flip(h).filter(([x])=>x!==160)];
+const E={
+ rim:sym([[160,10],[142,14],[132,30],[118,41],[80,30],[58,32],[45,46],[33,98],[22,130],[6,150],[11,205],[28,244],[84,275],[96,303],[160,345]]),
+ back:sym([[160,24],[147,34],[142,50],[118,59],[74,45],[60,54],[46,114],[25,150],[30,206],[40,223],[96,257],[107,290],[160,323]]),
+ ear:[[72,62],[101,79],[50,143]],
+ brow:[[105,81],[142,67],[120,122],[143,152],[139,163],[47,150]],
+ cheek:[[36,157],[94,214],[102,250],[45,218]],
+ jaw:[[96,206],[157,190],[157,311],[122,288],[113,264]],
+ eye:[[58,159],[137,169],[147,185],[98,199]],
+ gem:[[160,38],[198,122],[160,168],[122,122]],
+ chip:[[148,158],[160,172],[172,158],[179,168],[167,183],[153,183],[141,168]],
+ tri:[[131,121],[189,121],[160,137]],
+ vents:[[102,231,138,224],[110,256,142,248],[117,280,143,273]]
+};
+const pg=(p,f)=>`<polygon points="${p.join(' ')}" fill="${f}"/>`, two=(k,f)=>pg(E[k],f)+pg(flip(E[k]),f);
+$('em').innerHTML=pg(E.rim,'#75697f')+pg(E.back,'#1d1526')+two('eye','var(--code)')+['ear','brow','cheek','jaw'].map(k=>two(k,'#fff')).join('')+pg(E.chip,'#fff')+pg(E.gem,'#1d1526')+pg([[160,46],[193,122],[160,161],[127,122]],'#fff')+pg(E.tri,'#1d1526')+
+ E.vents.map(([a,b,c,d])=>`<path d="M${a} ${b}L${c} ${d}M${320-a} ${b}L${320-c} ${d}" stroke="#1d1526" stroke-width="4"/>`).join('');
+
+/* ── МОДУЛИ: n название, c цвет, v центр и высота приближения, f потоки, r связи, p текст ── */
+const M={
+cpu:{n:'Главный процессор',c:'#c9bdd6',v:[141,66,190],f:['imp'],r:['mem','spine'],p:['Главный модуль головы, который управляет массивами данных. Имеет прямую связь с банками памяти и спинным процессором.','Через него поступают все основные импульсы и команды в другие части тела бота.']},
+mem:{n:'Банк памяти',c:'#a78bd8',v:[141,66,190],f:[],r:['cpu'],p:['Модуль главного процессора. В нём хранятся все прожитые эмоции, личность и память бота.','Все вопросы подобного рода относятся к этому банку.']},
+cool:{n:'Центр охлаждения',c:'#1fc7a6',v:[141,140,230],f:['ice'],r:['spark'],p:['Модуль, который, исходя уже из названия, распределяет особую охлаждающую жидкость по всему телу бота, чтобы избежать перегрева.','Охлаждающая жидкость синтезируется из энергона бота и далее расходится по телу.']},
+filter:{n:'Очистительный центр',c:'#f2564a',v:[141,140,230],f:['en'],r:['spark'],p:['Как и у центра охлаждения, название говорит само за себя. Модуль отделяет друг от друга различные вещества и элементы.','Он очищает любые микроэлементы, попадающие в бота, чтобы их можно было использовать для разных целей.']},
+spark:{n:'Искра',c:'#2aa9f5',v:[141,138,200],f:['en','ice'],r:['filter','cool','cpu'],p:['Один из главных органов бота. Перерабатывает энергон, поступающий из очистительного центра, и распределяет его по энергомагистралям, как и охлаждающую жидкость.','Помимо главного процессора, именно Искра выступает центром всей системы.']},
+spine:{n:'Спинной процессор',c:'#ff5577',v:[141,150,300],f:['imp'],r:['cpu','tgear'],p:['Ещё один модуль главного процессора. Он отвечает за то, чтобы все импульсы и команды от главного процессора поступали к телу, например к манипуляторам и педиоманипуляторам.','Также подаёт сигналы внутренним защитным механизмам.']},
+tgear:{n:'Т-шестерня',c:'#fbb955',v:[141,222,210],f:['imp'],r:['spine','cpu'],p:['Модуль спинного процессора, который по команде главного процессора отвечает за трансформацию бота в альтернативную форму.','Если альтернативных режимов несколько, бот может выбрать любой из тех, что представлены в его шестерне.']}};
+const W={
+imp:{n:'Импульсы',t:'Импульсы и команды',c:'#ff5577',r:['cpu','spine','tgear'],p:['Команду отдаёт главный процессор, а спинной процессор проводит её к манипуляторам, педиоманипуляторам и защитным механизмам.','Трансформация идёт тем же путём: по команде главного процессора срабатывает Т-шестерня.']},
+en:{n:'Энергон',t:'Энергон',c:'#2aa9f5',r:['filter','spark'],p:['Очистительный центр отделяет и очищает всё, что попадает в бота, и передаёт энергон Искре.','Искра перерабатывает его и распределяет по энергомагистралям.']},
+ice:{n:'Охлаждение',t:'Охлаждающая жидкость',c:'#1fc7a6',r:['cool','spark'],p:['Жидкость синтезируется из энергона бота и расходится по всему телу, чтобы не допустить перегрева.','В её распределении участвуют центр охлаждения и Искра.']}};
+
+/* ── СХЕМА ── */
+const mir=s=>`${s}<g transform="matrix(-1 0 0 1 283 0)">${s}</g>`, P=d=>`<path class="pl" d="${d}"/>`, I=d=>`<path class="in" d="${d}"/>`;
+const limbs=mir(P('M55 94L80 99V130L69 206L35 200L47 125Z')+P('M34.500 204L68 210L53 296L19 290Z')+P('M18 295L52 301L47 331L11 325Z')+P('M93 287H128V394H93Z')+P('M93 399H128V574H93Z')+P('M93 579H128V615H93Z')
+ +I('M58 102L73 105L74 128L64 197L42 193L53 127Z')+I('M40 212L61 216L48 288L26 284Z')+I('M99 294H122V387H99Z')+I('M99 407H122V566H99Z'));
+const trunk=P('M93 241H190V282H93Z')+P('M122 23H161L164 27V75L161 78H154V97H199L202 101V183H175V237H108V183H81V101L84 97H129V78H122L119 75V27Z')+I('M114 190V230M169 190V230M88 104H124M159 104H195');
+const wave=(k,d)=>d.map(x=>`<path class="fl" data-f="${k}" style="--c:${W[k].c}" d="${x}"/>`).join('');
+const both=(k,d)=>mir(wave(k,d));
+const flows=wave('imp',['M141.5 48V232'])+both('imp',['M141.5 103H83L68 111L53 200L36 296L30 320','M141.5 236V262H110V606'])
+ +both('en',['M101 134H124','M128 122L122 106H86L74 114L59 201L42 297L36 322','M131 150V254H104V606','M133 116V62'])
+ +both('ice',['M126 117L121 100H84L63 108L47 199L30 295L24 318','M126 150V258H117V606','M129 114V64']);
+const teeth=[...Array(10)].map((_,i)=>`<rect x="139.500" y="222.500" width="4" height="5" transform="rotate(${i*36} 141.500 235)"/>`).join('');
+const S={
+ spine:`<rect class="sh" x="138" y="60" width="7" height="163" fill="#ff5577"/><path d="M138 ${[...Array(20)].map((_,i)=>66+i*8).map(y=>y+'h7').join('M138 ')}" stroke="#140c20" stroke-width="1.2"/><rect class="hit" x="130" y="64" width="23" height="160"/>`,
+ cpu:`<path class="sh" d="M125.500 47A16 17.500 0 0 1 157.500 47V50H147V62H136V50H125.500Z" fill="#c9bdd6"/><path d="M141.500 34V50M134 38V48M149 38V48" stroke="#46308c" stroke-width="1.3"/>`,
+ mem:mir(`<g class="sh"><rect x="124" y="44.500" width="14" height="18" rx="3" fill="#7a5cc0" stroke="#140c20" stroke-width="1.500"/></g><path d="M127 50h8M127 53.500h8M127 57h8" stroke="#e5dbff" stroke-width="1"/>`),
+ filter:mir(`<rect class="sh" x="86" y="108" width="30" height="58" rx="6" fill="#e8453a"/><path d="M92 118h18M92 126h18M92 134h18M92 142h18M92 150h18M92 158h18" stroke="#7d1713" stroke-width="2" stroke-linecap="round"/>`),
+ cool:`<circle class="sh" cx="141.500" cy="134" r="20.500" fill="none" stroke="#0f9a82" stroke-width="5.500"/><circle cx="141.500" cy="134" r="20.500" fill="none" stroke="#a6fff0" stroke-width="1.200" stroke-dasharray="2 4.440"/>`,
+ spark:`<g class="core"><circle class="sh" cx="141.500" cy="134" r="16.500" fill="url(#sg)"/><path d="M141.500 122L144 131.500L153.500 134L144 136.500L141.500 146L139 136.500L129.500 134L139 131.500Z" fill="#fff"/></g>`,
+ tgear:`<rect class="sh" x="113" y="221" width="57" height="28" rx="6" fill="#fbb955"/><g fill="#5e3a08">${teeth}<circle cx="141.500" cy="235" r="9"/></g><circle cx="141.500" cy="235" r="4" fill="#fbb955"/><path d="M119 229h7M119 235h7M119 241h7M157 229h7M157 235h7M157 241h7" stroke="#5e3a08" stroke-width="1.500"/>`};
+/* выноски: точка, линия, начало текста */
+const L={cpu:['M149 37H196L210 23H462',296,16],cool:['M157 119L184 88H462',296,81],spark:['M146 139L180 173H462',296,166],tgear:['M160 241H204L218 255H462',296,248],
+ mem:['M131 55H92L78 69H-184',-184,62],filter:['M100 145H62L48 159H-184',-184,152],spine:['M141 206H84L70 220H-184',-184,213]};
+$('bot').innerHTML=`<defs><radialGradient id="sg"><stop offset="0" stop-color="#e6f8ff"/><stop offset=".45" stop-color="#2aa9f5"/><stop offset="1" stop-color="#0a5fb0"/></radialGradient></defs>${limbs}${trunk}${flows}`
+ +['spine','cpu','mem','filter','cool','spark','tgear'].map(k=>`<g class="o" data-k="${k}" style="--c:${M[k].c}">${S[k]}</g>`).join('')
+ +Object.entries(L).map(([k,[d,x,y]])=>{const[,a,b]=d.match(/M(\S+) (\d+)/);return`<g class="lb" data-k="${k}" style="--c:${M[k].c}"><path d="${d}"/><circle cx="${a}" cy="${b}" r="2.600"/><text x="${x}" y="${y}">${M[k].n}</text></g>`}).join('');
+const bt=(o,k)=>`<button data-k="${k}" aria-pressed="false" style="--c:${o[k].c}"><i></i>${o[k].n}</button>`;
+$('mods').innerHTML=Object.keys(M).map(k=>bt(M,k)).join('');$('ways').innerHTML=Object.keys(W).map(k=>bt(W,k)).join('');
+
+/* ── КАМЕРА ── */
+const bot=$('bot'),fig=$('fig');let now=null,from=null,to=null,t0=0,cur='',raf=0;
+const home=()=>innerWidth<=600&&!W[cur]?[141.5,184,352]:[141.5,315,Math.max(634,668*fig.clientHeight/fig.clientWidth*(innerWidth<=600?0:1))];
+const put=()=>{const h=now[2],w=h*fig.clientWidth/fig.clientHeight;bot.setAttribute('viewBox',[now[0]-w/2,now[1]-h/2,w,h].map(x=>x.toFixed(2)).join(' '))};
+const step=t=>{const q=Math.min(1,Math.max(0,(t-t0)/650)),e=1-(1-q)**3;now=from.map((x,i)=>x+(to[i]-x)*e);raf=q<1?requestAnimationFrame(step):0;put()};
+const fly=v=>{to=v;if(calm||!now){now=v.slice();put()}else{from=now.slice();t0=performance.now();if(!raf)raf=requestAnimationFrame(step)}};
+
+/* ── ВЫБОР ── */
+const show=(k,hash=true)=>{cur=M[k]||W[k]?k:'';const m=M[cur],w=W[cur],d=m||w;
+ bot.setAttribute('class',m?'pick zoom':w?'sys':'');$('back').hidden=!d;
+ document.querySelectorAll('.o').forEach(e=>e.classList.toggle('on',e.dataset.k===cur||!!w&&w.r.includes(e.dataset.k)));
+ document.querySelectorAll('.fl').forEach(e=>e.classList.toggle('on',e.dataset.f===cur||!!m&&m.f.includes(e.dataset.f)));
+ document.querySelectorAll('.side [aria-pressed]').forEach(e=>e.setAttribute('aria-pressed',e.dataset.k===cur));
+ const c=$('card');c.style.setProperty('--c',d?d.c:'var(--acc)');
+ c.innerHTML=d?`<h2>${d.t||d.n}</h2>${d.p.map(x=>`<p>${x}</p>`).join('')}<div class="rel"><span>${m?'Связан с:':'Участвуют:'}</span>${d.r.map(r=>`<button data-k="${r}">${M[r].n}</button>`).join('')}</div>`
+ :'<h2>Устройство бота</h2><p>Голова думает и помнит, грудь питает и охлаждает, а спинной процессор связывает всё это с телом.</p><p>Точками на схеме показано, как по телу идут импульсы, энергон и охлаждающая жидкость.</p>';
+ fly(m?m.v:home());if(hash)history.replaceState(null,'',cur?'#'+cur:location.pathname+location.search)};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b){const k=b.dataset.k;show(k===cur&&b.hasAttribute('aria-pressed')?'':k);if(innerWidth<=900&&b.closest('.side'))fig.scrollIntoView({behavior:calm?'auto':'smooth'})}else if(e.target.closest('#back'))show('')});
+addEventListener('keydown',e=>{if(e.key==='Escape'){if(nav.classList.contains('open'))menu(false);else show('')}});
+addEventListener('hashchange',()=>show(location.hash.slice(1),false));
+new ResizeObserver(()=>{now=null;fly(M[cur]?M[cur].v:home())}).observe(fig);
+const nav=$('nav'),menu=o=>{nav.classList.toggle('open',o);$('burger').setAttribute('aria-expanded',o)};
+$('burger').onclick=()=>menu(!nav.classList.contains('open'));
+show(location.hash.slice(1),false);
+</script>
+</body>
+</html>
